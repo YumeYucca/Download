@@ -1,4 +1,5 @@
 const API = "/api/downloads";
+const OPENWRT_FEED = "/openwrt/stable/";
 const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/download/main/catalogs/";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download/";
 const PAGES = "https://yumeyucca.github.io/YumeBox";
@@ -7,7 +8,6 @@ const CORS = { "Access-Control-Allow-Origin": "*" };
 const CACHE = "public, max-age=60";
 const PLATFORMS = new Set(["android", "windows", "macos", "linux", "web", "openwrt"]);
 const FILTERS = ["arch", "format", "firmware"];
-const ALIASES = new Set(["YumeBox-android.apk", "YumeBox-external.apk"]);
 const NAME = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,199}$/;
 
 function response(body, status, headers) {
@@ -42,48 +42,28 @@ function fileResponse(tag, file, output, head) {
   return json(file, head);
 }
 
-async function legacyObject(bucket, channel, name, version, head) {
-  if (!bucket || (name !== "latest.json" && !ALIASES.has(name))) return null;
-  const prefix = `releases/${channel}/`;
-  if (name !== "latest.json" && version !== null) {
-    const manifest = await bucket.get(prefix + "latest.json");
-    if (!manifest) return null;
-    const update = await manifest.json();
-    if (!update.packages?.some(file => {
-      const url = new URL(file.downloadUrl);
-      return url.pathname === `/${prefix}${name}` && url.searchParams.get("v") === version;
-    })) return null;
-  }
-  const object = await (head ? bucket.head(prefix + name) : bucket.get(prefix + name));
-  if (!object) return null;
-  const headers = new Headers(CORS);
-  object.writeHttpMetadata(headers);
-  headers.set("ETag", object.httpEtag);
-  headers.set("Content-Length", String(object.size));
-  headers.set("Cache-Control", CACHE);
-  return new Response(head ? null : object.body, { headers });
-}
-
 export default {
-  async fetch(request, env) {
+  async fetch(request) {
     const url = new URL(request.url);
-    const legacy = /^\/releases\/(stable|nightly)\/([A-Za-z0-9][A-Za-z0-9._+-]{0,199})$/.exec(url.pathname);
+    const openwrtAsset = url.pathname.startsWith(OPENWRT_FEED) ? url.pathname.slice(OPENWRT_FEED.length) : null;
     const feed = /^\/(?:apt\/(?:dists|pool)|rpm\/(?:x86_64|aarch64))\/[A-Za-z0-9._+/-]+$/.test(url.pathname) ||
       url.pathname === "/yumebox-archive-key.asc";
     const head = request.method === "HEAD";
-    if (url.pathname !== API && !legacy && !feed) return failure(404, "not_found", head);
+    if (url.pathname !== API && !feed && (openwrtAsset === null || !NAME.test(openwrtAsset))) {
+      return failure(404, "not_found", head);
+    }
     if (request.method === "OPTIONS") return response(null, 204, { "Access-Control-Allow-Methods": ALLOW });
     if (request.method !== "GET" && !head) return failure(405, "method_not_allowed", head, { Allow: ALLOW });
     if (feed) return response(null, 302, { Location: PAGES + url.pathname, "Cache-Control": "no-store" });
 
     const query = url.searchParams;
-    const channel = legacy?.[1] ?? query.get("channel") ?? "stable";
+    const channel = openwrtAsset ? "stable" : query.get("channel") ?? "stable";
     const nightly = channel === "nightly" || channel === "ci";
-    const tag = legacy ? null : query.get("tag");
-    const platform = legacy ? null : query.get("platform");
-    const filters = legacy ? [] : FILTERS.filter(key => query.has(key));
-    const asset = legacy?.[2] ?? query.get("asset");
-    const output = legacy ? "redirect" : query.get("output") ?? "json";
+    const tag = openwrtAsset ? null : query.get("tag");
+    const platform = openwrtAsset ? null : query.get("platform");
+    const filters = openwrtAsset ? [] : FILTERS.filter(key => query.has(key));
+    const asset = openwrtAsset ?? query.get("asset");
+    const output = openwrtAsset ? "redirect" : query.get("output") ?? "json";
     if ((!nightly && channel !== "stable" && channel !== "release") ||
         (tag !== null && (nightly || !/^v\d{1,15}\.\d{1,15}\.\d{1,15}$/.test(tag))) ||
         (platform !== null && !PLATFORMS.has(platform)) ||
@@ -94,8 +74,6 @@ export default {
     }
 
     const name = tag ?? (nightly ? "pre-release" : "latest");
-    const version = legacy ? query.get("v") : null;
-    const readLegacy = () => legacyObject(env.LEGACY, channel, asset, version, head);
     const source = await fetch(CATALOGS + `${name}.json`, {
       redirect: "manual", signal: AbortSignal.timeout(5000),
       cf: { cacheTtlByStatus: { "200-299": 60, "400-599": 0 } },
@@ -105,10 +83,6 @@ export default {
     });
     if (!source?.ok) {
       if (source && source.status !== 404) console.warn(`Download catalog returned HTTP ${source.status}: ${name}`);
-      if (legacy) {
-        const old = await readLegacy();
-        if (old) return old;
-      }
       if (source?.status === 404 && tag) return failure(404, "release_not_found", head);
       return failure(503, "catalog_not_published", head);
     }
@@ -119,18 +93,7 @@ export default {
     const catalog = await source.json().catch(() => null);
     if (!catalog?.packages || typeof catalog.tag !== "string") return failure(502, "invalid_catalog", head);
     if (asset) {
-      if (legacy && ALIASES.has(asset)) {
-        const apk = catalog.packages.android?.find(file => file.arch === "arm64" && file.format === "apk");
-        if (version !== null && (!/^\d+-[a-f0-9]{8}$/.test(version) || !apk?.sha256?.startsWith(version.split("-")[1]))) {
-          return await readLegacy() ?? failure(410, "download_version_obsolete", head);
-        }
-        return fileResponse(catalog.tag, apk, output, head);
-      }
       const entry = Object.hasOwn(catalog.assets ?? {}, asset) ? catalog.assets[asset] : null;
-      if (!entry && legacy) {
-        const old = await readLegacy();
-        if (old) return old;
-      }
       return fileResponse(catalog.tag, entry && { ...entry, name: asset }, output, head);
     }
 

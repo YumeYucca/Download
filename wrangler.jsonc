@@ -3,20 +3,12 @@
   "name": "yumebox-download",
   "main": "src/index.mjs",
   "compatibility_date": "2026-10-30",
-  "routes": [
-    { "pattern": "update.yumebox.yumeyuka.moe/api/downloads*", "zone_name": "yumeyuka.moe" },
-    { "pattern": "update.yumebox.yumeyuka.moe/releases/*", "zone_name": "yumeyuka.moe" },
-    { "pattern": "update.yumebox.yumeyuka.moe/apt/*", "zone_name": "yumeyuka.moe" },
-    { "pattern": "update.yumebox.yumeyuka.moe/rpm/*", "zone_name": "yumeyuka.moe" },
-    { "pattern": "update.yumebox.yumeyuka.moe/yumebox-archive-key.asc", "zone_name": "yumeyuka.moe" },
-  ],
-  "r2_buckets": [{ "binding": "LEGACY", "bucket_name": "yumebox" }],
+  "routes": [{ "pattern": "update.yumebox.yumeyuka.moe", "custom_domain": true }],
   "env": {
     "preview": {
       "name": "yumebox-download-preview",
       "workers_dev": true,
       "routes": [],
-      "r2_buckets": [{ "binding": "LEGACY", "bucket_name": "yumebox" }],
     },
   },
 }

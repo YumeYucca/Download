@@ -33,8 +33,7 @@ function useCatalog(t) {
     return entry ? Response.json(entry) : new Response(null, { status: 404 });
   });
 }
-const request = (path, method = "GET", legacy) =>
-  worker.fetch(new Request(ORIGIN + path, { method }), { LEGACY: legacy });
+const request = (path, method = "GET") => worker.fetch(new Request(ORIGIN + path, { method }));
 const query = (search = "") => request(`/api/downloads${search}`);
 
 test("stable, release, CI, nightly and exact tag use the synchronized snapshots", async t => {
@@ -63,14 +62,12 @@ test("installer and update clients can request named assets without using the Gi
   useCatalog(t);
   const key = await query("?asset=Packages.gz&output=tsv");
   assert.equal(await key.text(), `Packages.gz\t${RELEASE}/v2.3.4/Packages.gz\t${HASH}\n`);
-  const update = await request("/releases/nightly/latest.json", "HEAD");
+  const update = await request("/api/downloads?channel=nightly&asset=latest.json&output=redirect", "HEAD");
   assert.equal(update.status, 302);
   assert.equal(update.headers.get("Location"), `${RELEASE}/pre-release/latest.json`);
-  const signedFeed = await request("/releases/stable/Packages.gz");
+  const signedFeed = await request("/openwrt/stable/Packages.gz");
   assert.equal(signedFeed.headers.get("Location"), `${RELEASE}/v2.3.4/Packages.gz`);
-  assert.equal((await request("/releases/stable/YumeBox-external.apk?v=100-deadbeef")).status, 410);
-  const apkLink = await request("/releases/stable/YumeBox-external.apk?v=100-11111111");
-  assert.equal(apkLink.headers.get("Location"), `${RELEASE}/v2.3.4/${apk}`);
+  assert.equal((await request("/openwrt/stable/no-such-file.sig")).status, 404);
 });
 
 test("native Linux feed paths redirect only to the signed GitHub Pages repository", async () => {
@@ -94,28 +91,14 @@ test("rejects invalid selectors, unpublished data and arbitrary redirects", asyn
   const malicious = catalog("v2.3.4");
   malicious.assets["latest.json"].href = "https://example.net/other.json";
   mock.mock.mockImplementationOnce(async () => Response.json(malicious));
-  assert.equal((await request("/releases/stable/latest.json")).status, 502);
+  assert.equal((await request("/api/downloads?asset=latest.json&output=redirect")).status, 502);
   assert.equal((await request("/api/downloads", "POST")).status, 405);
   assert.equal((await request("/api/downloads", "OPTIONS")).status, 204);
 });
 
-test("old stable manifests and cached APK links still serve exactly the legacy R2 object", async t => {
-  const stable = catalog("v1.0.0");
-  delete stable.assets["latest.json"];
-  t.mock.method(globalThis, "fetch", async () => Response.json(stable));
-  const path = "/releases/stable/YumeBox-external.apk";
-  const version = "6619-e62545d3";
-  const manifest = { packages: [{ downloadUrl: `${ORIGIN}${path}?v=${version}` }] };
-  const object = (text, type) => ({
-    body: text, size: Buffer.byteLength(text), json: async () => JSON.parse(text), httpEtag: '"etag"',
-    writeHttpMetadata: headers => headers.set("Content-Type", type),
-  });
-  const bucket = { async get(key) {
-    if (key === "releases/stable/latest.json") return object(JSON.stringify(manifest), "application/json");
-    if (key === path.slice(1)) return object("old package", "application/vnd.android.package-archive");
-    return null;
-  } };
-  assert.deepEqual(await (await request("/releases/stable/latest.json", "GET", bucket)).json(), manifest);
-  assert.equal(await (await request(`${path}?v=${version}`, "GET", bucket)).text(), "old package");
-  assert.equal((await request(`${path}?v=6618-deadbeef`, "GET", bucket)).status, 410);
+test("the old Android manifest and APK paths are no longer served", async () => {
+  for (const channel of ["stable", "nightly"]) {
+    assert.equal((await request(`/releases/${channel}/latest.json`)).status, 404);
+    assert.equal((await request(`/releases/${channel}/YumeBox-external.apk?v=6619-e62545d3`)).status, 404);
+  }
 });

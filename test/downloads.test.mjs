@@ -2,49 +2,91 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import worker from "../src/index.mjs";
 
-const ENDPOINT = "https://downloads.example/api/downloads";
-const catalogs = {
-  "latest.json": { tag: "v2.3.4", packages: {} },
-  "pre-release.json": { tag: "pre-release", packages: {} },
-  "v1.2.3.json": { tag: "v1.2.3", packages: {} },
-};
+const ORIGIN = "https://update.yumebox.yumeyuka.moe";
+const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download";
+const HASH = "1".repeat(64);
+const apk = "YumeBox-android-v2.3.4.apk";
 
+function catalog(tag) {
+  const asset = name => ({ href: `${RELEASE}/${tag}/${name}`, size: 20, sha256: HASH });
+  const file = (name, arch, format, firmware) => ({ name, arch, format, ...(firmware && { firmware }), ...asset(name) });
+  return {
+    tag, checksums: true,
+    assets: { "latest.json": asset("latest.json"), "Packages.gz": asset("Packages.gz") },
+    packages: {
+      android: [file(apk, "arm64", "apk")],
+      linux: [file("x64.deb", "amd64", "deb"), file("arm.deb", "arm64", "deb")],
+      openwrt: [file("wrt-old.tar.gz", "x86_64", "tar.gz", "24.10"), file("wrt.tar.gz", "x86_64", "tar.gz", "25.12")],
+    },
+  };
+}
+
+const catalogs = new Map([
+  ["/latest.json", catalog("v2.3.4")], ["/pre-release.json", catalog("pre-release")],
+  ["/v1.2.3.json", catalog("v1.2.3")],
+]);
 const CATALOGS = {
   async fetch(request) {
-    const path = new URL(request.url).pathname.slice(1);
-    const entry = catalogs[path];
+    const entry = catalogs.get(new URL(request.url).pathname);
     return entry ? Response.json(entry) : new Response(null, { status: 404 });
   },
 };
+const request = (path, method = "GET", binding = CATALOGS) =>
+  worker.fetch(new Request(ORIGIN + path, { method }), { CATALOGS: binding });
+const query = (search = "") => request(`/api/downloads${search}`);
 
-const query = (search = "", init, binding = CATALOGS) =>
-  worker.fetch(new Request(ENDPOINT + search, init), { CATALOGS: binding });
-
-test("serves current stable, Nightly, and historical stable catalogs without rewriting them", async () => {
-  for (const [search, name] of [["", "latest.json"], ["?channel=stable", "latest.json"],
-    ["?channel=nightly", "pre-release.json"], ["?tag=v1.2.3", "v1.2.3.json"]]) {
+test("stable, release, CI, nightly and exact tag use the synchronized snapshots", async () => {
+  for (const [search, name] of [["", "latest"], ["?channel=release", "latest"], ["?channel=nightly", "pre-release"],
+    ["?channel=ci", "pre-release"], ["?tag=v1.2.3", "v1.2.3"]]) {
     const res = await query(search);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("Access-Control-Allow-Origin"), "*");
-    assert.deepEqual(await res.json(), catalogs[name]);
+    assert.deepEqual(await res.json(), catalogs.get(`/${name}.json`));
   }
 });
 
-test("rejects invalid queries and distinguishes unknown versions from unpublished channels", async () => {
-  assert.equal((await query("?channel=unknown")).status, 400);
-  assert.equal((await query("?channel=nightly&tag=v1.2.3")).status, 400);
-  assert.equal((await query("?tag=..%2F1.2.3")).status, 400);
-  assert.equal((await query("?tag=v0.0.0")).status, 404);
-  const absent = await query("?channel=nightly", undefined, { fetch: async () => new Response(null, { status: 404 }) });
-  assert.equal(absent.status, 503);
-  assert.equal(absent.headers.get("Cache-Control"), "no-store");
+test("selects a package by firmware, architecture and format and returns the original link and checksum", async () => {
+  const selected = await query("?platform=openwrt&arch=x86_64&format=tar.gz&firmware=25.12&output=tsv");
+  assert.equal(selected.status, 200);
+  assert.equal(await selected.text(), `wrt.tar.gz\t${RELEASE}/v2.3.4/wrt.tar.gz\t${HASH}\n`);
+  const filtered = await query("?platform=linux&arch=arm64");
+  assert.deepEqual(Object.values((await filtered.json()).packages).flat().map(file => file.name), ["arm.deb"]);
+  assert.equal((await query("?platform=linux&output=tsv")).status, 409);
+  assert.equal((await query("?platform=linux&arch=i386&output=tsv")).status, 404);
 });
 
-test("supports cross-origin requests without accepting writes", async () => {
-  const preflight = await query("", { method: "OPTIONS" });
-  assert.equal(preflight.status, 204);
-  assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), "*");
-  const post = await query("", { method: "POST" });
-  assert.equal(post.status, 405);
-  assert.equal(post.headers.get("Allow"), "GET, OPTIONS");
+test("installer and update clients can request named assets without using the GitHub Latest URL", async () => {
+  const key = await query("?asset=Packages.gz&output=tsv");
+  assert.equal(await key.text(), `Packages.gz\t${RELEASE}/v2.3.4/Packages.gz\t${HASH}\n`);
+  const update = await request("/releases/nightly/latest.json", "HEAD");
+  assert.equal(update.status, 302);
+  assert.equal(update.headers.get("Location"), `${RELEASE}/pre-release/latest.json`);
+  const signedFeed = await request("/releases/stable/Packages.gz");
+  assert.equal(signedFeed.headers.get("Location"), `${RELEASE}/v2.3.4/Packages.gz`);
+  assert.equal((await request("/releases/stable/YumeBox-external.apk?v=100-deadbeef")).status, 410);
+  const apkLink = await request("/releases/stable/YumeBox-external.apk?v=100-11111111");
+  assert.equal(apkLink.headers.get("Location"), `${RELEASE}/v2.3.4/${apk}`);
+});
+
+test("native Linux feed paths redirect only to the signed GitHub Pages repository", async () => {
+  for (const path of ["/apt/dists/stable/InRelease", "/rpm/aarch64/repodata/repomd.xml", "/yumebox-archive-key.asc"]) {
+    const feed = await request(path);
+    assert.equal(feed.status, 302);
+    assert.equal(feed.headers.get("Location"), `https://yumeyucca.github.io/YumeBox${path}`);
+  }
+  assert.equal((await request("/apt/untrusted/page")).status, 404);
+});
+
+test("rejects invalid selectors, unpublished data and arbitrary redirects", async () => {
+  for (const search of ["?channel=unknown", "?channel=ci&tag=v1.2.3", "?tag=..%2F1.2.3", "?asset=latest.json&arch=arm64",
+    "?platform=other", "?arch="]) assert.equal((await query(search)).status, 400);
+  assert.equal((await query("?tag=v0.0.0")).status, 404);
+  const absent = await request("/api/downloads?channel=ci", "GET", { fetch: async () => new Response(null, { status: 404 }) });
+  assert.equal(absent.status, 503);
+  assert.equal(absent.headers.get("Cache-Control"), "no-store");
+  const malicious = catalog("v2.3.4");
+  malicious.assets["latest.json"].href = "https://example.net/other.json";
+  assert.equal((await request("/releases/stable/latest.json", "GET", { fetch: async () => Response.json(malicious) })).status, 502);
+  assert.equal((await request("/api/downloads", "POST")).status, 405);
+  assert.equal((await request("/api/downloads", "OPTIONS")).status, 204);
 });

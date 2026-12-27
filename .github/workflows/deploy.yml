@@ -1,0 +1,42 @@
+name: Deploy download gateway
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: download-gateway-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_DOWNLOAD_GATEWAY == 'true' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Require both channels before binding the production host
+        run: |
+          jq -e '.tag | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")' catalogs/latest.json
+          jq -e '.tag == "pre-release"' catalogs/pre-release.json
+          for file in catalogs/latest.json catalogs/pre-release.json; do
+            jq -e '(.packages.android | length) == 1 and (.assets["latest.json"].href | type) == "string"' "$file"
+          done
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -16,7 +16,7 @@ concurrency:
 jobs:
   deploy:
     if: vars.DEPLOY_DOWNLOAD_GATEWAY == 'true' && vars.CLOUDFLARE_ACCOUNT_ID != ''
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
@@ -29,10 +29,10 @@ jobs:
           jq -e '.tag == "pre-release"' catalogs/pre-release.json
           jq -e '(.packages.android | length) == 1' catalogs/latest.json
           jq -e '(.packages.android | length) == 1 and (.assets["latest.json"].href | type) == "string"' catalogs/pre-release.json
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24'
+          node-version: '26'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test

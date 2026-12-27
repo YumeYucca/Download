@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yumebox-downloads",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-10-30",
+  "assets": {
+    "binding": "CATALOGS",
+    "directory": "./catalogs",
+    "run_worker_first": ["/api/downloads"],
+  },
+}

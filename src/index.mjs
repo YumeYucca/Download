@@ -1,5 +1,5 @@
 const API = "/api/downloads";
-const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/download/refs/heads/main/catalogs/";
+const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/download/main/catalogs/";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download/";
 const PAGES = "https://yumeyucca.github.io/YumeBox";
 const ALLOW = "GET, HEAD, OPTIONS";
@@ -97,10 +97,14 @@ export default {
     const version = legacy ? query.get("v") : null;
     const readLegacy = () => legacyObject(env.LEGACY, channel, asset, version, head);
     const source = await fetch(CATALOGS + `${name}.json`, {
-      redirect: "error", signal: AbortSignal.timeout(5000),
+      redirect: "manual", signal: AbortSignal.timeout(5000),
       cf: { cacheTtlByStatus: { "200-299": 60, "400-599": 0 } },
-    }).catch(() => null);
+    }).catch(error => {
+      console.warn(`Download catalog fetch failed: ${name}`, error.message);
+      return null;
+    });
     if (!source?.ok) {
+      if (source && source.status !== 404) console.warn(`Download catalog returned HTTP ${source.status}: ${name}`);
       if (legacy) {
         const old = await readLegacy();
         if (old) return old;

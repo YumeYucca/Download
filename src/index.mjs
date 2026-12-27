@@ -1,4 +1,5 @@
 const API = "/api/downloads";
+const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/download/refs/heads/main/catalogs/";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download/";
 const PAGES = "https://yumeyucca.github.io/YumeBox";
 const ALLOW = "GET, HEAD, OPTIONS";
@@ -41,6 +42,28 @@ function fileResponse(tag, file, output, head) {
   return json(file, head);
 }
 
+async function legacyObject(bucket, channel, name, version, head) {
+  if (!bucket || (name !== "latest.json" && !ALIASES.has(name))) return null;
+  const prefix = `releases/${channel}/`;
+  if (name !== "latest.json" && version !== null) {
+    const manifest = await bucket.get(prefix + "latest.json");
+    if (!manifest) return null;
+    const update = await manifest.json();
+    if (!update.packages?.some(file => {
+      const url = new URL(file.downloadUrl);
+      return url.pathname === `/${prefix}${name}` && url.searchParams.get("v") === version;
+    })) return null;
+  }
+  const object = await (head ? bucket.head(prefix + name) : bucket.get(prefix + name));
+  if (!object) return null;
+  const headers = new Headers(CORS);
+  object.writeHttpMetadata(headers);
+  headers.set("ETag", object.httpEtag);
+  headers.set("Content-Length", String(object.size));
+  headers.set("Cache-Control", CACHE);
+  return new Response(head ? null : object.body, { headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -71,9 +94,20 @@ export default {
     }
 
     const name = tag ?? (nightly ? "pre-release" : "latest");
-    const source = await env.CATALOGS.fetch(new Request(new URL(`/${name}.json`, url)));
-    if (source.status === 404) return tag ? failure(404, "release_not_found", head) : failure(503, "catalog_not_published", head);
-    if (!source.ok) return failure(502, "catalog_unavailable", head);
+    const version = legacy ? query.get("v") : null;
+    const readLegacy = () => legacyObject(env.LEGACY, channel, asset, version, head);
+    const source = await fetch(CATALOGS + `${name}.json`, {
+      redirect: "error", signal: AbortSignal.timeout(5000),
+      cf: { cacheTtlByStatus: { "200-299": 60, "400-599": 0 } },
+    }).catch(() => null);
+    if (!source?.ok) {
+      if (legacy) {
+        const old = await readLegacy();
+        if (old) return old;
+      }
+      if (source?.status === 404 && tag) return failure(404, "release_not_found", head);
+      return failure(503, "catalog_not_published", head);
+    }
     if (!asset && !platform && !filters.length) {
       return response(head ? null : source.body, 200, { "Content-Type": "application/json", "Cache-Control": CACHE });
     }
@@ -83,15 +117,16 @@ export default {
     if (asset) {
       if (legacy && ALIASES.has(asset)) {
         const apk = catalog.packages.android?.find(file => file.arch === "arm64" && file.format === "apk");
-        if (!apk) return failure(404, "download_not_found", head);
-        // An old versioned APK URL must never silently return different bytes.
-        const version = query.get("v");
-        if (version !== null && (!/^\d+-[a-f0-9]{8}$/.test(version) || !apk.sha256?.startsWith(version.split("-")[1]))) {
-          return failure(410, "download_version_obsolete", head);
+        if (version !== null && (!/^\d+-[a-f0-9]{8}$/.test(version) || !apk?.sha256?.startsWith(version.split("-")[1]))) {
+          return await readLegacy() ?? failure(410, "download_version_obsolete", head);
         }
         return fileResponse(catalog.tag, apk, output, head);
       }
       const entry = Object.hasOwn(catalog.assets ?? {}, asset) ? catalog.assets[asset] : null;
+      if (!entry && legacy) {
+        const old = await readLegacy();
+        if (old) return old;
+      }
       return fileResponse(catalog.tag, entry && { ...entry, name: asset }, output, head);
     }
 

@@ -3,6 +3,7 @@ name: Deploy download gateway
 on:
   push:
     branches: [main]
+    paths: ['src/**', 'test/**', 'wrangler.jsonc', 'package.json', 'pnpm-lock.yaml', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
 permissions:
@@ -26,9 +27,8 @@ jobs:
         run: |
           jq -e '.tag | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")' catalogs/latest.json
           jq -e '.tag == "pre-release"' catalogs/pre-release.json
-          for file in catalogs/latest.json catalogs/pre-release.json; do
-            jq -e '(.packages.android | length) == 1 and (.assets["latest.json"].href | type) == "string"' "$file"
-          done
+          jq -e '(.packages.android | length) == 1' catalogs/latest.json
+          jq -e '(.packages.android | length) == 1 and (.assets["latest.json"].href | type) == "string"' catalogs/pre-release.json
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:

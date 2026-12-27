@@ -1,5 +1,5 @@
 {
-  "name": "yumebox-downloads",
+  "name": "download",
   "private": true,
   "type": "module",
   "scripts": {

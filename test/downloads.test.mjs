@@ -5,9 +5,9 @@ import worker from "../src/index.mjs";
 const ORIGIN = "https://update.yumebox.yumeyuka.moe";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download";
 const HASH = "1".repeat(64);
-const apk = "YumeBox-android-v2.3.4.apk";
-
 function catalog(tag) {
+  const stamp = tag === "pre-release" ? "261228.9230" : tag;
+  const apk = `YumeBox-android-arm64-${stamp}.apk`;
   const asset = name => ({ href: `${RELEASE}/${tag}/${name}`, size: 20, sha256: HASH });
   const file = (name, arch, format, firmware) => ({ name, arch, format, ...(firmware && { firmware }), ...asset(name) });
   return {
@@ -23,7 +23,6 @@ function catalog(tag) {
 
 const catalogs = new Map([
   ["/latest.json", catalog("v2.3.4")], ["/pre-release.json", catalog("pre-release")],
-  ["/v1.2.3.json", catalog("v1.2.3")],
 ]);
 function useCatalog(t) {
   return t.mock.method(globalThis, "fetch", async url => {
@@ -36,15 +35,27 @@ function useCatalog(t) {
 const request = (path, method = "GET") => worker.fetch(new Request(ORIGIN + path, { method }));
 const query = (search = "") => request(`/api/downloads${search}`);
 
-test("stable, release, CI, nightly and exact tag use the synchronized snapshots", async t => {
-  useCatalog(t);
-  for (const [search, name] of [["", "latest"], ["?channel=release", "latest"], ["?channel=nightly", "pre-release"],
-    ["?channel=ci", "pre-release"], ["?tag=v1.2.3", "v1.2.3"]]) {
+test("only the latest stable and Nightly catalogs are served", async t => {
+  const mock = useCatalog(t);
+  for (const search of ["?tag=v1.2.3", "?channel=stable&tag=v2.3.4", "?channel=nightly&tag=v1.2.3"]) {
+    assert.equal((await query(search)).status, 400);
+  }
+  assert.equal(mock.mock.callCount(), 0);
+  for (const [search, name] of [["", "latest"], ["?channel=stable", "latest"], ["?channel=release", "latest"],
+    ["?channel=nightly", "pre-release"], ["?channel=ci", "pre-release"]]) {
     const res = await query(search);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("Access-Control-Allow-Origin"), "*");
     assert.deepEqual(await res.json(), catalogs.get(`/${name}.json`));
   }
+});
+
+test("a mismatched channel never serves the other channel's inventory", async t => {
+  const mock = useCatalog(t);
+  mock.mock.mockImplementationOnce(async () => Response.json(catalog("pre-release")));
+  assert.equal((await query("?channel=stable")).status, 502);
+  mock.mock.mockImplementationOnce(async () => Response.json(catalog("v2.3.4")));
+  assert.equal((await query("?channel=nightly&platform=android&output=redirect")).status, 502);
 });
 
 test("selects a package by firmware, architecture and format and returns the original link and checksum", async t => {
@@ -175,7 +186,6 @@ test("rejects invalid selectors, unpublished data and arbitrary redirects", asyn
   const mock = useCatalog(t);
   for (const search of ["?channel=unknown", "?channel=ci&tag=v1.2.3", "?tag=..%2F1.2.3", "?asset=latest.json&arch=arm64",
     "?platform=other", "?arch="]) assert.equal((await query(search)).status, 400);
-  assert.equal((await query("?tag=v0.0.0")).status, 404);
   mock.mock.mockImplementationOnce(async () => new Response(null, { status: 404 }));
   const absent = await query("?channel=ci");
   assert.equal(absent.status, 503);

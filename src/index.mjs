@@ -75,13 +75,12 @@ export default {
     const query = url.searchParams;
     const channel = route?.[1] ?? query.get("channel") ?? "stable";
     const nightly = channel === "nightly" || channel === "ci";
-    const tag = openwrtAsset ? null : query.get("tag");
     const platform = openwrtAsset ? null : query.get("platform");
     const filters = openwrtAsset ? [] : FILTERS.filter(key => query.has(key));
     const asset = openwrtAsset ?? query.get("asset");
     const output = openwrtAsset ? "redirect" : query.get("output") ?? "json";
     if ((!nightly && channel !== "stable" && channel !== "release") ||
-        (tag !== null && (nightly || !/^v\d{1,15}\.\d{1,15}\.\d{1,15}$/.test(tag))) ||
+        query.has("tag") ||
         (platform !== null && !PLATFORMS.has(platform)) ||
         filters.some(key => !NAME.test(query.get(key))) ||
         (asset !== null && (!NAME.test(asset) || platform || filters.length)) ||
@@ -91,7 +90,7 @@ export default {
 
     // A single catalog switches the signed quick and full indexes atomically.
     const nightlyFeed = nightly && (route || asset === "install.sh" || asset === "feed.json");
-    const name = nightlyFeed ? "openwrt-nightly" : tag ?? (nightly ? "pre-release" : "latest");
+    const name = nightlyFeed ? "openwrt-nightly" : nightly ? "pre-release" : "latest";
     const source = await fetch(CATALOGS + `${name}.json?schema=2`, {
       redirect: "manual", signal: AbortSignal.timeout(5000),
       cf: { cacheTtlByStatus: { "200-299": 60, "400-599": 0 } },
@@ -102,7 +101,6 @@ export default {
     if (!source?.ok) {
       if (source && source.status !== 404) console.warn(`Download catalog returned HTTP ${source.status}: ${name}`);
       if (source?.status === 404 && nightlyFeed) return failure(404, "download_not_found", head);
-      if (source?.status === 404 && tag) return failure(404, "release_not_found", head);
       return failure(503, "catalog_not_published", head);
     }
     // Normalize cached catalogs from before the repository rename, including the full JSON response.
@@ -122,13 +120,12 @@ export default {
         }
       }
     }
-    if (!asset && !platform && !filters.length && catalog) return json(catalog, head);
-    if (!catalog?.packages || typeof catalog.tag !== "string") return failure(502, "invalid_catalog", head);
+    if (!catalog?.packages || (nightly ? catalog.tag !== "pre-release" : !/^v\d+\.\d+\.\d+$/.test(catalog.tag))) {
+      return failure(502, "invalid_catalog", head);
+    }
+    if (!asset && !platform && !filters.length) return json(catalog, head);
     if (asset) {
-      if (nightlyFeed && (catalog.tag !== "pre-release" || !Number.isSafeInteger(catalog.code) || catalog.code < 1)) {
-        return failure(502, "invalid_feed_catalog", head);
-      }
-      if (route && !nightly && !/^v\d+\.\d+\.\d+$/.test(catalog.tag)) {
+      if (nightlyFeed && (!Number.isSafeInteger(catalog.code) || catalog.code < 1)) {
         return failure(502, "invalid_feed_catalog", head);
       }
       if (opkg && (!nightlyFeed || !catalog.targets?.includes(opkg) ||

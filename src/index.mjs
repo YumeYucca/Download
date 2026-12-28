@@ -39,7 +39,10 @@ function fileResponse(tag, file, output, head, feedCode, quick = false) {
   const filename = feedCode ? feedName(name, feedCode, quick) : name;
   const path = tag + "/" + encodeURIComponent(filename);
   // During migration cached feed catalogs can still point at the application release.
-  const dedicatedFeed = feedCode && href === FEED_RELEASE + path;
+  const stableFeed = /^v\d+\.\d+\.\d+$/.test(tag) &&
+    /^(Packages\.(gz|sig)|install\.sh|feed\.json|key-build\.pub|public-key\.pem|.+\.(adb|ipk)|(?:luci-app-)?yumebox-.*\.apk)$/.test(name);
+  const dedicatedFeed = (feedCode && href === FEED_RELEASE + path) ||
+    (stableFeed && href === FEED_RELEASE + "feed-" + path);
   const bundle = /^YumeBox-openwrt-[\w.-]+\.tar\.gz$/.test(name);
   const archiveTag = tag === "pre-release" ? "nightly" : tag;
   const dedicatedBundle = bundle && href === FEED_RELEASE + archiveTag + "/" + encodeURIComponent(name);

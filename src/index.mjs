@@ -43,10 +43,7 @@ function fileResponse(tag, file, output, head, feedCode, quick = false) {
     /^(Packages\.(gz|sig)|install\.sh|feed\.json|key-build\.pub|public-key\.pem|.+\.(adb|ipk)|(?:luci-app-)?yumebox-.*\.apk)$/.test(name);
   const dedicatedFeed = (feedCode && href === FEED_RELEASE + path) ||
     (stableFeed && href === FEED_RELEASE + "feed-" + path);
-  const bundle = /^YumeBox-openwrt-[\w.-]+\.tar\.gz$/.test(name);
-  const archiveTag = tag === "pre-release" ? "nightly" : tag;
-  const dedicatedBundle = bundle && href === FEED_RELEASE + archiveTag + "/" + encodeURIComponent(name);
-  if (!NAME.test(name) || (href !== RELEASE + path && !dedicatedFeed && !dedicatedBundle)) {
+  if (!NAME.test(name) || (href !== RELEASE + path && !dedicatedFeed)) {
     return failure(502, "invalid_catalog_link", head);
   }
   if (output === "redirect") return response(null, 302, { Location: href, "Cache-Control": "no-store" });
@@ -114,6 +111,15 @@ export default {
       ...Object.values(catalog?.common?.assets ?? {})]) {
       if (typeof file?.href === "string") {
         file.href = file.href.replace(/^https:\/\/github\.com\/YumeYucca\/YumeBox-OpenWrt\/releases\/download\//, FEED_RELEASE);
+      }
+    }
+    // Cached Nightly catalogs may still refer to the temporary archive mirror.
+    if (catalog?.tag === "pre-release") {
+      for (const file of catalog.packages?.openwrt ?? []) {
+        if (NAME.test(file.name) && file.name.startsWith("YumeBox-openwrt-") && file.name.endsWith(".tar.gz") &&
+            file.href === `${FEED_RELEASE}nightly/${file.name}`) {
+          file.href = `${RELEASE}pre-release/${file.name}`;
+        }
       }
     }
     if (!asset && !platform && !filters.length && catalog) return json(catalog, head);

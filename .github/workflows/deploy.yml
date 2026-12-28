@@ -1,9 +1,7 @@
 name: Deploy download gateway
 
 on:
-  push:
-    branches: [main]
-    paths: ['src/**', 'test/**', 'wrangler.jsonc', 'package.json', 'pnpm-lock.yaml', '.github/workflows/deploy.yml']
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -21,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
+          repository: YumeYucca/Download
           ref: main
           persist-credentials: false
       - name: Require both channels before binding the production host

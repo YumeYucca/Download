@@ -1,6 +1,6 @@
 const API = "/api/downloads";
 const OPENWRT_FEED = /^\/openwrt\/(stable|nightly)\/(?:(openwrt-24\.10-[A-Za-z0-9_-]+)\/)?([^/]+)$/;
-const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/download/main/catalogs/";
+const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/Download/main/catalogs/";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download/";
 const FEED_RELEASE = "https://github.com/YumeYucca/YumeBox-OpenWrt/releases/download/";
 const PAGES = "https://yumeyucca.github.io/YumeBox";
@@ -40,7 +40,10 @@ function fileResponse(tag, file, output, head, feedCode, quick = false) {
   const path = tag + "/" + encodeURIComponent(filename);
   // During migration cached feed catalogs can still point at the application release.
   const dedicatedFeed = feedCode && href === FEED_RELEASE + path;
-  if (!NAME.test(name) || (href !== RELEASE + path && !dedicatedFeed)) {
+  const bundle = /^YumeBox-openwrt-[\w.-]+\.tar\.gz$/.test(name);
+  const archiveTag = tag === "pre-release" ? "nightly" : tag;
+  const dedicatedBundle = bundle && href === FEED_RELEASE + archiveTag + "/" + encodeURIComponent(name);
+  if (!NAME.test(name) || (href !== RELEASE + path && !dedicatedFeed && !dedicatedBundle)) {
     return failure(502, "invalid_catalog_link", head);
   }
   if (output === "redirect") return response(null, 302, { Location: href, "Cache-Control": "no-store" });

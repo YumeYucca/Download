@@ -120,6 +120,20 @@ test("only signed Nightly feed routes accept the dedicated repository", async t 
   assert.equal((await query("?channel=nightly&asset=latest.json&output=redirect")).status, 502);
 });
 
+test("OpenWrt bundles resolve by firmware in the dedicated package release", async t => {
+  const mock = useCatalog(t);
+  const name = "YumeBox-openwrt-25.12-x86_64-v1.1.0-261228.9230.tar.gz";
+  const href = `https://github.com/YumeYucca/YumeBox-OpenWrt/releases/download/nightly/${name}`;
+  const live = catalog("pre-release");
+  Object.assign(live.packages.openwrt[1], { name, href });
+  const queryString = "?channel=nightly&platform=openwrt&firmware=25.12&arch=x86_64&output=redirect";
+  mock.mock.mockImplementationOnce(async () => Response.json(live));
+  assert.equal((await query(queryString)).headers.get("Location"), href);
+  live.packages.openwrt[1].href = href.replace("/nightly/", "/pre-release/");
+  mock.mock.mockImplementationOnce(async () => Response.json(live));
+  assert.equal((await query(queryString)).status, 502);
+});
+
 test("Nightly routes common and extended opkg and apk targets independently", async t => {
   useCatalog(t);
   const asset = name => ({ href: `${RELEASE}/pre-release/${name}`, sha256: HASH });

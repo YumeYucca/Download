@@ -26,10 +26,17 @@ function json(body, head) {
   });
 }
 
-function fileResponse(tag, file, output, head, prefix = "") {
+function feedName(name, code) {
+  if (/\.(?:apk|ipk)$/.test(name)) return name;
+  if (name.endsWith(".adb")) return `OpenWrt-${name.replace(/^openwrt-/, "").slice(0, -4)}-${code}.adb`;
+  return `OpenWrt-${code}-${name}`;
+}
+
+function fileResponse(tag, file, output, head, feedCode) {
   if (!file) return failure(404, "download_not_found", head);
   const { name, href, sha256 } = file;
-  if (!NAME.test(name) || href !== RELEASE + tag + "/" + encodeURIComponent(prefix + name)) {
+  const filename = feedCode ? feedName(name, feedCode) : name;
+  if (!NAME.test(name) || href !== RELEASE + tag + "/" + encodeURIComponent(filename)) {
     return failure(502, "invalid_catalog_link", head);
   }
   if (output === "redirect") return response(null, 302, { Location: href, "Cache-Control": "no-store" });
@@ -105,7 +112,7 @@ export default {
       }
       const entry = Object.hasOwn(catalog.assets ?? {}, asset) ? catalog.assets[asset] : null;
       return fileResponse(catalog.tag, entry && { ...entry, name: asset }, output, head,
-        nightlyFeed ? `wrt-feed-${catalog.code}-` : "");
+        nightlyFeed ? catalog.code : undefined);
     }
 
     const packages = {};

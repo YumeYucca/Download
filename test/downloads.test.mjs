@@ -72,14 +72,22 @@ test("installer and update clients can request named assets without using the Gi
 
 test("the full Nightly feed stays separate from quick builds and stable", async t => {
   const mock = useCatalog(t);
-  const names = ["install.sh", "feed.json", "Packages.gz", "openwrt-25.12-x86_64.adb", "yumebox_1.1.0-r45_all.ipk"];
-  const assets = Object.fromEntries(names.map(name => [name, {
-    href: `${RELEASE}/pre-release/wrt-feed-45-${name}`, sha256: HASH,
+  const files = {
+    "install.sh": "OpenWrt-45-install.sh",
+    "feed.json": "OpenWrt-45-feed.json",
+    "Packages.gz": "OpenWrt-45-Packages.gz",
+    "openwrt-25.12-x86_64.adb": "OpenWrt-25.12-x86_64-45.adb",
+    "SNAPSHOT-x86_64.adb": "OpenWrt-SNAPSHOT-x86_64-45.adb",
+    "yumebox_1.1.0-r45_all.ipk": "yumebox_1.1.0-r45_all.ipk",
+    "yumebox-1.1.0-r45-openwrt-25.12-noarch.apk": "yumebox-1.1.0-r45-openwrt-25.12-noarch.apk",
+  };
+  const assets = Object.fromEntries(Object.entries(files).map(([name, filename]) => [name, {
+    href: `${RELEASE}/pre-release/${filename}`, sha256: HASH,
   }]));
   const snapshot = { tag: "pre-release", code: 45, packages: {}, assets };
   catalogs.set("/openwrt-nightly.json", snapshot);
   t.after(() => catalogs.delete("/openwrt-nightly.json"));
-  for (const name of names) {
+  for (const name of Object.keys(files)) {
     const r = await request(`/openwrt/nightly/${name}?channel=stable`);
     assert.equal(r.status, 302);
     assert.equal(r.headers.get("Location"), assets[name].href);

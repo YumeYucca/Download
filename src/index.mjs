@@ -108,11 +108,15 @@ export default {
       if (source?.status === 404 && tag) return failure(404, "release_not_found", head);
       return failure(503, "catalog_not_published", head);
     }
-    if (!asset && !platform && !filters.length) {
-      return response(head ? null : source.body, 200, { "Content-Type": "application/json", "Cache-Control": CACHE });
-    }
-
+    // Normalize cached catalogs from before the repository rename, including the full JSON response.
     const catalog = await source.json().catch(() => null);
+    for (const file of [...(catalog?.packages?.openwrt ?? []), ...Object.values(catalog?.assets ?? {}),
+      ...Object.values(catalog?.common?.assets ?? {})]) {
+      if (typeof file?.href === "string") {
+        file.href = file.href.replace(/^https:\/\/github\.com\/YumeYucca\/YumeBox-OpenWrt\/releases\/download\//, FEED_RELEASE);
+      }
+    }
+    if (!asset && !platform && !filters.length && catalog) return json(catalog, head);
     if (!catalog?.packages || typeof catalog.tag !== "string") return failure(502, "invalid_catalog", head);
     if (asset) {
       if (nightlyFeed && (catalog.tag !== "pre-release" || !Number.isSafeInteger(catalog.code) || catalog.code < 1)) {

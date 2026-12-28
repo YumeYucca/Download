@@ -849,5 +849,251 @@
       "sha256": "490c774afa09445879c846d4deeba60c7e0ccdb776b7cc7ed167642d3585cfdf",
       "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox_1.1.0-r9131_all.ipk"
     }
-  }
+  },
+  "common": {
+    "version": "1.1.0",
+    "code": 9188,
+    "channel": "nightly",
+    "keys": {
+      "key-build.pub": "612791f1ecf422fa83cdc5c91b2152a3d957a43d881a78a74b6498845f5bcd15",
+      "public-key.pem": "5c49dd8dd00d46dbaae2ae0e6e59a7ea961564782dce48fc5ae1becb4ea2b748"
+    },
+    "targets": [
+      "openwrt-24.10/x86_64",
+      "openwrt-24.10/i386_pentium-mmx",
+      "openwrt-24.10/i386_pentium4",
+      "openwrt-24.10/aarch64_generic",
+      "openwrt-24.10/aarch64_cortex-a53",
+      "openwrt-24.10/aarch64_cortex-a72",
+      "openwrt-24.10/aarch64_cortex-a76",
+      "openwrt-24.10/arm_arm926ej-s",
+      "openwrt-24.10/arm_xscale",
+      "openwrt-24.10/arm_cortex-a7",
+      "openwrt-24.10/arm_cortex-a9",
+      "openwrt-24.10/arm_arm1176jzf-s_vfp",
+      "openwrt-24.10/arm_cortex-a5_vfpv4",
+      "openwrt-24.10/arm_cortex-a7_neon-vfpv4",
+      "openwrt-24.10/arm_cortex-a7_vfpv4",
+      "openwrt-24.10/arm_cortex-a8_vfpv3",
+      "openwrt-24.10/arm_cortex-a9_vfpv3-d16",
+      "openwrt-24.10/arm_cortex-a9_neon",
+      "openwrt-24.10/arm_cortex-a15_neon-vfpv4",
+      "openwrt-24.10/mips_24kc",
+      "openwrt-24.10/mips_4kec",
+      "openwrt-24.10/mips_mips32",
+      "openwrt-24.10/mipsel_24kc",
+      "openwrt-24.10/mipsel_24kc_24kf",
+      "openwrt-24.10/mipsel_74kc",
+      "openwrt-24.10/mipsel_mips32",
+      "openwrt-24.10/loongarch64_generic",
+      "openwrt-24.10/riscv64_riscv64",
+      "openwrt-25.12/x86_64",
+      "openwrt-25.12/i386_pentium-mmx",
+      "openwrt-25.12/i386_pentium4",
+      "openwrt-25.12/aarch64_generic",
+      "openwrt-25.12/aarch64_cortex-a53",
+      "openwrt-25.12/aarch64_cortex-a72",
+      "openwrt-25.12/aarch64_cortex-a76",
+      "openwrt-25.12/arm_arm926ej-s",
+      "openwrt-25.12/arm_xscale",
+      "openwrt-25.12/arm_cortex-a7",
+      "openwrt-25.12/arm_cortex-a9",
+      "openwrt-25.12/arm_arm1176jzf-s_vfp",
+      "openwrt-25.12/arm_cortex-a5_vfpv4",
+      "openwrt-25.12/arm_cortex-a7_neon-vfpv4",
+      "openwrt-25.12/arm_cortex-a7_vfpv4",
+      "openwrt-25.12/arm_cortex-a8_vfpv3",
+      "openwrt-25.12/arm_cortex-a9_vfpv3-d16",
+      "openwrt-25.12/arm_cortex-a9_neon",
+      "openwrt-25.12/arm_cortex-a15_neon-vfpv4",
+      "openwrt-25.12/mips_24kc",
+      "openwrt-25.12/mips_mips32",
+      "openwrt-25.12/mipsel_24kc",
+      "openwrt-25.12/mipsel_24kc_24kf",
+      "openwrt-25.12/mipsel_74kc",
+      "openwrt-25.12/mipsel_mips32",
+      "openwrt-25.12/loongarch64_generic",
+      "openwrt-25.12/riscv64_generic",
+      "SNAPSHOT/x86_64",
+      "SNAPSHOT/i386_pentium-mmx",
+      "SNAPSHOT/i386_pentium4",
+      "SNAPSHOT/aarch64_generic",
+      "SNAPSHOT/aarch64_cortex-a53",
+      "SNAPSHOT/aarch64_cortex-a72",
+      "SNAPSHOT/aarch64_cortex-a76",
+      "SNAPSHOT/arm_arm926ej-s",
+      "SNAPSHOT/arm_xscale",
+      "SNAPSHOT/arm_cortex-a7",
+      "SNAPSHOT/arm_cortex-a9",
+      "SNAPSHOT/arm_arm1176jzf-s_vfp",
+      "SNAPSHOT/arm_cortex-a5_vfpv4",
+      "SNAPSHOT/arm_cortex-a7_neon-vfpv4",
+      "SNAPSHOT/arm_cortex-a7_vfpv4",
+      "SNAPSHOT/arm_cortex-a8_vfpv3",
+      "SNAPSHOT/arm_cortex-a9_vfpv3-d16",
+      "SNAPSHOT/arm_cortex-a9_neon",
+      "SNAPSHOT/arm_cortex-a15_neon-vfpv4",
+      "SNAPSHOT/mips_24kc",
+      "SNAPSHOT/mips_mips32",
+      "SNAPSHOT/mipsel_24kc",
+      "SNAPSHOT/mipsel_24kc_24kf",
+      "SNAPSHOT/mipsel_74kc",
+      "SNAPSHOT/mipsel_mips32",
+      "SNAPSHOT/loongarch64_generic",
+      "SNAPSHOT/riscv64_generic"
+    ],
+    "updated": [
+      "openwrt-24.10/x86_64",
+      "openwrt-24.10/aarch64_generic",
+      "openwrt-24.10/aarch64_cortex-a53",
+      "openwrt-24.10/aarch64_cortex-a72",
+      "openwrt-24.10/aarch64_cortex-a76",
+      "openwrt-25.12/x86_64",
+      "openwrt-25.12/aarch64_generic",
+      "openwrt-25.12/aarch64_cortex-a53",
+      "openwrt-25.12/aarch64_cortex-a72",
+      "openwrt-25.12/aarch64_cortex-a76"
+    ],
+    "tag": "pre-release",
+    "run": "52194180007",
+    "packages": {},
+    "assets": {
+      "Packages.gz": {
+        "size": 939,
+        "sha256": "fde33343e420dc4967515b8dad5335945e8453a4a57bd2b5499579a73c15fe38",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-common-9188-Packages.gz"
+      },
+      "Packages.sig": {
+        "size": 151,
+        "sha256": "e6a90e35a0c91e0f22d9781f6b33c99bd1850abb225737debd83721c7fcfbd9a",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-common-9188-Packages.sig"
+      },
+      "feed.json": {
+        "size": 3624,
+        "sha256": "b323e263a1c6a1496f69809afc9c0a12b818ebd5c18ed331904bd6f24e3785b3",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-common-9188-feed.json"
+      },
+      "install.sh": {
+        "size": 6022,
+        "sha256": "1c0df3c42e8781adab24f7e88336004c342e9ee1d5c467d7b4665ca5697064d9",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-common-9188-install.sh"
+      },
+      "key-build.pub": {
+        "size": 108,
+        "sha256": "612791f1ecf422fa83cdc5c91b2152a3d957a43d881a78a74b6498845f5bcd15",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-common-9188-key-build.pub"
+      },
+      "luci-app-yumebox-1.1.0-r9188-openwrt-25.12-noarch.apk": {
+        "size": 11453,
+        "sha256": "8e199721edf66cd748708e631359f3d1b7142095d303e0f8791db6afab5ae35e",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/luci-app-yumebox-1.1.0-r9188-openwrt-25.12-noarch.apk"
+      },
+      "luci-app-yumebox_1.1.0-r9188_all.ipk": {
+        "size": 11417,
+        "sha256": "619edf8efb49de7132a589b4a601d708203df7b46e765e9bbe3ddc334db1c42d",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/luci-app-yumebox_1.1.0-r9188_all.ipk"
+      },
+      "openwrt-25.12-aarch64_cortex-a53.adb": {
+        "size": 1589,
+        "sha256": "000da41038aade52ca777cbc0719f0ee2ddf953c1c23570cbf42e365e5a3b0b2",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-25.12-aarch64_cortex-a53-9188.adb"
+      },
+      "openwrt-25.12-aarch64_cortex-a72.adb": {
+        "size": 1589,
+        "sha256": "11e4008de7a16b1081db45fd6c7250d8b317b0bbcca289b1fadb1699a3f33328",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-25.12-aarch64_cortex-a72-9188.adb"
+      },
+      "openwrt-25.12-aarch64_cortex-a76.adb": {
+        "size": 1593,
+        "sha256": "9c605d8b6072bbf4823a442fa4deedb083939184fe66c3fd76fb0c06a08a3270",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-25.12-aarch64_cortex-a76-9188.adb"
+      },
+      "openwrt-25.12-aarch64_generic.adb": {
+        "size": 1591,
+        "sha256": "5c8d86d91c00e7360808159380790cdabfbbfa0e916a81fd0bc4ff680aeef978",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-25.12-aarch64_generic-9188.adb"
+      },
+      "openwrt-25.12-x86_64.adb": {
+        "size": 1583,
+        "sha256": "6de4147d7390cf48dbcd17a4de90b3a44545e017673e22f0206b31ac753741c9",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-25.12-x86_64-9188.adb"
+      },
+      "public-key.pem": {
+        "size": 800,
+        "sha256": "5c49dd8dd00d46dbaae2ae0e6e59a7ea961564782dce48fc5ae1becb4ea2b748",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/OpenWrt-common-9188-public-key.pem"
+      },
+      "yumebox-1.1.0-r9188-openwrt-25.12-noarch.apk": {
+        "size": 22989,
+        "sha256": "b670813063d1b910aaf6fcc0f536e233f6e2a3a2e9a98384ac7eb1f69a2fae84",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-1.1.0-r9188-openwrt-25.12-noarch.apk"
+      },
+      "yumebox-dashboard-1.1.0-r9188-openwrt-25.12-noarch.apk": {
+        "size": 17406068,
+        "sha256": "eaea825cb50cc70bed321d1af9acff08630219c14cf2cb93c8b466d1ad7747a6",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-dashboard-1.1.0-r9188-openwrt-25.12-noarch.apk"
+      },
+      "yumebox-dashboard_1.1.0-r9188_all.ipk": {
+        "size": 17420821,
+        "sha256": "fce2d0fbe2f3672d1e87ae8e53b2ced34537dfb742adf49cd333f45868a22113",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-dashboard_1.1.0-r9188_all.ipk"
+      },
+      "yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-aarch64_cortex-a53.apk": {
+        "size": 24394613,
+        "sha256": "0cc6fff661d5b4975dbc32829b3a3831c22332adf3c53078f6741469dceda9bd",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-aarch64_cortex-a53.apk"
+      },
+      "yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-aarch64_cortex-a72.apk": {
+        "size": 24394613,
+        "sha256": "da21d2a5da441937f9eb44ba0b80c73eaad153c45609308c293c020a480ae8b2",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-aarch64_cortex-a72.apk"
+      },
+      "yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-aarch64_cortex-a76.apk": {
+        "size": 24394614,
+        "sha256": "7b5e3c0182ec11aefeb8e73c842ff8a9144b0468ba5ea1baed8e284e275ce433",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-aarch64_cortex-a76.apk"
+      },
+      "yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-aarch64_generic.apk": {
+        "size": 24394606,
+        "sha256": "5058344eccc7ba84d9ba3c621f4546c76fb9e2fa3b49ef76fe4c71f2078b8236",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-aarch64_generic.apk"
+      },
+      "yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-x86_64.apk": {
+        "size": 26865801,
+        "sha256": "c3c52655792e50431636b3737515c123e502bb87649d8628e5bb597f19b91b66",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha-1.1.0-r9188-openwrt-25.12-x86_64.apk"
+      },
+      "yumebox-mihomo-alpha_1.1.0-r9188_aarch64_cortex-a53.ipk": {
+        "size": 24498400,
+        "sha256": "c813118e60f37bbc658510320e0e1ec582321cd52cc559d5713457bf2ba76394",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha_1.1.0-r9188_aarch64_cortex-a53.ipk"
+      },
+      "yumebox-mihomo-alpha_1.1.0-r9188_aarch64_cortex-a72.ipk": {
+        "size": 24498397,
+        "sha256": "9d83ded518106b0b111861c2ef2a29d32fb5dffbe1b019140d655ab79bcfafaa",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha_1.1.0-r9188_aarch64_cortex-a72.ipk"
+      },
+      "yumebox-mihomo-alpha_1.1.0-r9188_aarch64_cortex-a76.ipk": {
+        "size": 24498399,
+        "sha256": "94ed0bbdc0d21ae20a602e4212201f1c74cb8c407100b6454429e5ec2efb3cc7",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha_1.1.0-r9188_aarch64_cortex-a76.ipk"
+      },
+      "yumebox-mihomo-alpha_1.1.0-r9188_aarch64_generic.ipk": {
+        "size": 24498395,
+        "sha256": "4860c2bb24057b2e1b6bfd96162c24bfe5e0d1bc1e66a769d8aeae6054e83142",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha_1.1.0-r9188_aarch64_generic.ipk"
+      },
+      "yumebox-mihomo-alpha_1.1.0-r9188_x86_64.ipk": {
+        "size": 27045253,
+        "sha256": "a87532f54c17bb764c38ca8ff0f8e0562269a5a124a18979772b463743882e7f",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox-mihomo-alpha_1.1.0-r9188_x86_64.ipk"
+      },
+      "yumebox_1.1.0-r9188_all.ipk": {
+        "size": 22799,
+        "sha256": "1b8e5846a482e61c244e9ff3e6e02c1c334574c7eb98510abad28e24ed0ea0aa",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/yumebox_1.1.0-r9188_all.ipk"
+      }
+    }
+  },
+  "retained": []
 }

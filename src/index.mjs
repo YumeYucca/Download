@@ -2,7 +2,7 @@ const API = "/api/downloads";
 const OPENWRT_FEED = /^\/openwrt\/(stable|nightly)\/(?:(openwrt-24\.10-[A-Za-z0-9_-]+)\/)?([^/]+)$/;
 const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/Download/main/catalogs/";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download/";
-const FEED_RELEASE = "https://github.com/YumeYucca/YumeBox-OpenWrt/releases/download/";
+const FEED_RELEASE = "https://github.com/YumeYucca/OpenWrt/releases/download/";
 const PAGES = "https://yumeyucca.github.io/YumeBox";
 const ALLOW = "GET, HEAD, OPTIONS";
 const CORS = { "Access-Control-Allow-Origin": "*" };
@@ -95,7 +95,7 @@ export default {
     // A single catalog switches the signed quick and full indexes atomically.
     const nightlyFeed = nightly && (route || asset === "install.sh" || asset === "feed.json");
     const name = nightlyFeed ? "openwrt-nightly" : tag ?? (nightly ? "pre-release" : "latest");
-    const source = await fetch(CATALOGS + `${name}.json`, {
+    const source = await fetch(CATALOGS + `${name}.json?schema=2`, {
       redirect: "manual", signal: AbortSignal.timeout(5000),
       cf: { cacheTtlByStatus: { "200-299": 60, "400-599": 0 } },
     }).catch(error => {

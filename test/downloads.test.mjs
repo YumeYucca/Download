@@ -105,7 +105,7 @@ test("the full Nightly feed stays separate from quick builds and stable", async 
 
 test("only signed Nightly feed routes accept the dedicated repository", async t => {
   const mock = useCatalog(t);
-  const root = "https://github.com/YumeYucca/YumeBox-OpenWrt/releases/download/pre-release/";
+  const root = "https://github.com/YumeYucca/OpenWrt/releases/download/pre-release/";
   const href = root + "OpenWrt-45-Packages.gz";
   const feed = { tag: "pre-release", code: 45, packages: {}, assets: { "Packages.gz": { href, sha256: HASH } } };
   const route = "/openwrt/nightly/Packages.gz";
@@ -123,7 +123,7 @@ test("only signed Nightly feed routes accept the dedicated repository", async t 
 test("OpenWrt bundles resolve by firmware in the dedicated package release", async t => {
   const mock = useCatalog(t);
   const name = "YumeBox-openwrt-25.12-x86_64-v1.1.0-261228.9230.tar.gz";
-  const href = `https://github.com/YumeYucca/YumeBox-OpenWrt/releases/download/nightly/${name}`;
+  const href = `https://github.com/YumeYucca/OpenWrt/releases/download/nightly/${name}`;
   const live = catalog("pre-release");
   Object.assign(live.packages.openwrt[1], { name, href });
   const queryString = "?channel=nightly&platform=openwrt&firmware=25.12&arch=x86_64&output=redirect";

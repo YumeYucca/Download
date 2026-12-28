@@ -103,6 +103,34 @@ test("the full Nightly feed stays separate from quick builds and stable", async 
   }
 });
 
+test("Nightly routes common and extended opkg and apk targets independently", async t => {
+  useCatalog(t);
+  const asset = name => ({ href: `${RELEASE}/pre-release/${name}`, sha256: HASH });
+  const prefix = "/openwrt/nightly/";
+  const full = { tag: "pre-release", code: 40, packages: {}, targets: ["openwrt-24.10/x86_64", "openwrt-24.10/mips_24kc"],
+    assets: { "Packages.gz": asset("OpenWrt-40-Packages.gz"), "openwrt-25.12-mips_24kc.adb": asset("OpenWrt-25.12-mips_24kc-40.adb"),
+      "old.apk": asset("old.apk") } };
+  catalogs.set("/openwrt-nightly.json", full);
+  t.after(() => catalogs.delete("/openwrt-nightly.json"));
+  async function expectFile(path, filename) {
+    const result = await request(prefix + path);
+    assert.equal(result.headers.get("Location"), `${RELEASE}/pre-release/${filename}`);
+  }
+  await expectFile("openwrt-24.10-x86_64/Packages.gz", "OpenWrt-40-Packages.gz");
+  full.common = { code: 44, updated: ["openwrt-24.10/x86_64", "openwrt-25.12/x86_64"],
+    assets: { "Packages.gz": asset("OpenWrt-common-44-Packages.gz"), "new.ipk": asset("new.ipk"),
+      "openwrt-25.12-x86_64.adb": asset("OpenWrt-25.12-x86_64-44.adb"), "new.apk": asset("new.apk") } };
+  await expectFile("openwrt-24.10-x86_64/Packages.gz", "OpenWrt-common-44-Packages.gz");
+  await expectFile("openwrt-24.10-x86_64/new.ipk", "new.ipk");
+  await expectFile("Packages.gz", "OpenWrt-40-Packages.gz");
+  await expectFile("openwrt-24.10-mips_24kc/Packages.gz", "OpenWrt-40-Packages.gz");
+  await expectFile("openwrt-25.12-x86_64.adb", "OpenWrt-25.12-x86_64-44.adb");
+  await expectFile("openwrt-25.12-mips_24kc.adb", "OpenWrt-25.12-mips_24kc-40.adb");
+  await expectFile("old.apk", "old.apk");
+  await expectFile("new.apk", "new.apk");
+  assert.equal((await request(prefix + "openwrt-24.10-unknown/Packages.gz")).status, 404);
+});
+
 test("native Linux feed paths redirect only to the signed GitHub Pages repository", async () => {
   for (const path of ["/apt/dists/stable/InRelease", "/rpm/aarch64/repodata/repomd.xml", "/yumebox-archive-key.asc"]) {
     const feed = await request(path);

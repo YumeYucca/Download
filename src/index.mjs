@@ -1,5 +1,5 @@
 const API = "/api/downloads";
-const OPENWRT_FEED = /^\/openwrt\/(stable|nightly)\/([^/]+)$/;
+const OPENWRT_FEED = /^\/openwrt\/(stable|nightly)\/(?:(openwrt-24\.10-[A-Za-z0-9_-]+)\/)?([^/]+)$/;
 const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/download/main/catalogs/";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download/";
 const PAGES = "https://yumeyucca.github.io/YumeBox";
@@ -26,16 +26,16 @@ function json(body, head) {
   });
 }
 
-function feedName(name, code) {
+function feedName(name, code, quick) {
   if (/\.(?:apk|ipk)$/.test(name)) return name;
   if (name.endsWith(".adb")) return `OpenWrt-${name.replace(/^openwrt-/, "").slice(0, -4)}-${code}.adb`;
-  return `OpenWrt-${code}-${name}`;
+  return `OpenWrt-${quick ? "common-" : ""}${code}-${name}`;
 }
 
-function fileResponse(tag, file, output, head, feedCode) {
+function fileResponse(tag, file, output, head, feedCode, quick = false) {
   if (!file) return failure(404, "download_not_found", head);
   const { name, href, sha256 } = file;
-  const filename = feedCode ? feedName(name, feedCode) : name;
+  const filename = feedCode ? feedName(name, feedCode, quick) : name;
   if (!NAME.test(name) || href !== RELEASE + tag + "/" + encodeURIComponent(filename)) {
     return failure(502, "invalid_catalog_link", head);
   }
@@ -53,7 +53,8 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const route = OPENWRT_FEED.exec(url.pathname);
-    const openwrtAsset = route?.[2] ?? null;
+    const opkg = route?.[2]?.replace("openwrt-24.10-", "openwrt-24.10/");
+    const openwrtAsset = route?.[3] ?? null;
     const feed = /^\/(?:apt\/(?:dists|pool)|rpm\/(?:x86_64|aarch64))\/[A-Za-z0-9._+/-]+$/.test(url.pathname) ||
       url.pathname === "/yumebox-archive-key.asc";
     const head = request.method === "HEAD";
@@ -81,7 +82,7 @@ export default {
       return failure(400, "invalid_download_query", head);
     }
 
-    // Quick builds update pre-release.json without replacing the last complete feed.
+    // A single catalog switches the signed quick and full indexes atomically.
     const nightlyFeed = nightly && (route || asset === "install.sh" || asset === "feed.json");
     const name = nightlyFeed ? "openwrt-nightly" : tag ?? (nightly ? "pre-release" : "latest");
     const source = await fetch(CATALOGS + `${name}.json`, {
@@ -110,9 +111,21 @@ export default {
       if (route && !nightly && !/^v\d+\.\d+\.\d+$/.test(catalog.tag)) {
         return failure(502, "invalid_feed_catalog", head);
       }
-      const entry = Object.hasOwn(catalog.assets ?? {}, asset) ? catalog.assets[asset] : null;
+      if (opkg && (!nightlyFeed || !catalog.targets?.includes(opkg) ||
+          !/^(?:Packages\.(?:gz|sig)|.+\.ipk)$/.test(asset))) {
+        return failure(404, "download_not_found", head);
+      }
+      const common = nightlyFeed && catalog.common;
+      // Legacy flat opkg URLs have no architecture, so keep serving the full index.
+      const quick = common && (opkg ? common.updated.includes(opkg) :
+        !asset.startsWith("Packages.") && Object.hasOwn(common.assets, asset));
+      const selected = quick ? common : catalog;
+      if (quick && (!Number.isSafeInteger(common.code) || common.code <= catalog.code)) {
+        return failure(502, "invalid_feed_catalog", head);
+      }
+      const entry = Object.hasOwn(selected.assets ?? {}, asset) ? selected.assets[asset] : null;
       return fileResponse(catalog.tag, entry && { ...entry, name: asset }, output, head,
-        nightlyFeed ? catalog.code : undefined);
+        nightlyFeed ? selected.code : undefined, quick);
     }
 
     const packages = {};

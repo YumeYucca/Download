@@ -2,6 +2,7 @@ const API = "/api/downloads";
 const OPENWRT_FEED = /^\/openwrt\/(stable|nightly)\/(?:(openwrt-24\.10-[A-Za-z0-9_-]+)\/)?([^/]+)$/;
 const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/download/main/catalogs/";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download/";
+const FEED_RELEASE = "https://github.com/YumeYucca/YumeBox-OpenWrt/releases/download/";
 const PAGES = "https://yumeyucca.github.io/YumeBox";
 const ALLOW = "GET, HEAD, OPTIONS";
 const CORS = { "Access-Control-Allow-Origin": "*" };
@@ -36,7 +37,10 @@ function fileResponse(tag, file, output, head, feedCode, quick = false) {
   if (!file) return failure(404, "download_not_found", head);
   const { name, href, sha256 } = file;
   const filename = feedCode ? feedName(name, feedCode, quick) : name;
-  if (!NAME.test(name) || href !== RELEASE + tag + "/" + encodeURIComponent(filename)) {
+  const path = tag + "/" + encodeURIComponent(filename);
+  // During migration cached feed catalogs can still point at the application release.
+  const dedicatedFeed = feedCode && href === FEED_RELEASE + path;
+  if (!NAME.test(name) || (href !== RELEASE + path && !dedicatedFeed)) {
     return failure(502, "invalid_catalog_link", head);
   }
   if (output === "redirect") return response(null, 302, { Location: href, "Cache-Control": "no-store" });

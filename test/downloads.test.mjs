@@ -103,6 +103,23 @@ test("the full Nightly feed stays separate from quick builds and stable", async 
   }
 });
 
+test("only signed Nightly feed routes accept the dedicated repository", async t => {
+  const mock = useCatalog(t);
+  const root = "https://github.com/YumeYucca/YumeBox-OpenWrt/releases/download/pre-release/";
+  const href = root + "OpenWrt-45-Packages.gz";
+  const feed = { tag: "pre-release", code: 45, packages: {}, assets: { "Packages.gz": { href, sha256: HASH } } };
+  const route = "/openwrt/nightly/Packages.gz";
+  mock.mock.mockImplementationOnce(async () => Response.json(feed));
+  assert.equal((await request(route)).headers.get("Location"), href);
+  feed.assets["Packages.gz"].href = root + "OpenWrt-46-Packages.gz";
+  mock.mock.mockImplementationOnce(async () => Response.json(feed));
+  assert.equal((await request(route)).status, 502);
+  const app = catalog("pre-release");
+  app.assets["latest.json"].href = root + "latest.json";
+  mock.mock.mockImplementationOnce(async () => Response.json(app));
+  assert.equal((await query("?channel=nightly&asset=latest.json&output=redirect")).status, 502);
+});
+
 test("Nightly routes common and extended opkg and apk targets independently", async t => {
   useCatalog(t);
   const asset = name => ({ href: `${RELEASE}/pre-release/${name}`, sha256: HASH });

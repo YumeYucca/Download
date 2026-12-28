@@ -1,5 +1,5 @@
 const API = "/api/downloads";
-const OPENWRT_FEED = "/openwrt/stable/";
+const OPENWRT_FEED = /^\/openwrt\/(stable|nightly)\/([^/]+)$/;
 const CATALOGS = "https://raw.githubusercontent.com/YumeYucca/download/main/catalogs/";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download/";
 const PAGES = "https://yumeyucca.github.io/YumeBox";
@@ -26,10 +26,10 @@ function json(body, head) {
   });
 }
 
-function fileResponse(tag, file, output, head) {
+function fileResponse(tag, file, output, head, prefix = "") {
   if (!file) return failure(404, "download_not_found", head);
   const { name, href, sha256 } = file;
-  if (!NAME.test(name) || href !== RELEASE + tag + "/" + encodeURIComponent(name)) {
+  if (!NAME.test(name) || href !== RELEASE + tag + "/" + encodeURIComponent(prefix + name)) {
     return failure(502, "invalid_catalog_link", head);
   }
   if (output === "redirect") return response(null, 302, { Location: href, "Cache-Control": "no-store" });
@@ -45,7 +45,8 @@ function fileResponse(tag, file, output, head) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const openwrtAsset = url.pathname.startsWith(OPENWRT_FEED) ? url.pathname.slice(OPENWRT_FEED.length) : null;
+    const route = OPENWRT_FEED.exec(url.pathname);
+    const openwrtAsset = route?.[2] ?? null;
     const feed = /^\/(?:apt\/(?:dists|pool)|rpm\/(?:x86_64|aarch64))\/[A-Za-z0-9._+/-]+$/.test(url.pathname) ||
       url.pathname === "/yumebox-archive-key.asc";
     const head = request.method === "HEAD";
@@ -57,7 +58,7 @@ export default {
     if (feed) return response(null, 302, { Location: PAGES + url.pathname, "Cache-Control": "no-store" });
 
     const query = url.searchParams;
-    const channel = openwrtAsset ? "stable" : query.get("channel") ?? "stable";
+    const channel = route?.[1] ?? query.get("channel") ?? "stable";
     const nightly = channel === "nightly" || channel === "ci";
     const tag = openwrtAsset ? null : query.get("tag");
     const platform = openwrtAsset ? null : query.get("platform");
@@ -73,7 +74,9 @@ export default {
       return failure(400, "invalid_download_query", head);
     }
 
-    const name = tag ?? (nightly ? "pre-release" : "latest");
+    // Quick builds update pre-release.json without replacing the last complete feed.
+    const nightlyFeed = nightly && (route || asset === "install.sh" || asset === "feed.json");
+    const name = nightlyFeed ? "openwrt-nightly" : tag ?? (nightly ? "pre-release" : "latest");
     const source = await fetch(CATALOGS + `${name}.json`, {
       redirect: "manual", signal: AbortSignal.timeout(5000),
       cf: { cacheTtlByStatus: { "200-299": 60, "400-599": 0 } },
@@ -83,6 +86,7 @@ export default {
     });
     if (!source?.ok) {
       if (source && source.status !== 404) console.warn(`Download catalog returned HTTP ${source.status}: ${name}`);
+      if (source?.status === 404 && nightlyFeed) return failure(404, "download_not_found", head);
       if (source?.status === 404 && tag) return failure(404, "release_not_found", head);
       return failure(503, "catalog_not_published", head);
     }
@@ -93,8 +97,15 @@ export default {
     const catalog = await source.json().catch(() => null);
     if (!catalog?.packages || typeof catalog.tag !== "string") return failure(502, "invalid_catalog", head);
     if (asset) {
+      if (nightlyFeed && (catalog.tag !== "pre-release" || !Number.isSafeInteger(catalog.code) || catalog.code < 1)) {
+        return failure(502, "invalid_feed_catalog", head);
+      }
+      if (route && !nightly && !/^v\d+\.\d+\.\d+$/.test(catalog.tag)) {
+        return failure(502, "invalid_feed_catalog", head);
+      }
       const entry = Object.hasOwn(catalog.assets ?? {}, asset) ? catalog.assets[asset] : null;
-      return fileResponse(catalog.tag, entry && { ...entry, name: asset }, output, head);
+      return fileResponse(catalog.tag, entry && { ...entry, name: asset }, output, head,
+        nightlyFeed ? `wrt-feed-${catalog.code}-` : "");
     }
 
     const packages = {};

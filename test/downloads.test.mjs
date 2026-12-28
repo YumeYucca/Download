@@ -70,6 +70,31 @@ test("installer and update clients can request named assets without using the Gi
   assert.equal((await request("/openwrt/stable/no-such-file.sig")).status, 404);
 });
 
+test("the full Nightly feed stays separate from quick builds and stable", async t => {
+  const mock = useCatalog(t);
+  const names = ["install.sh", "feed.json", "Packages.gz", "openwrt-25.12-x86_64.adb", "yumebox_1.1.0-r45_all.ipk"];
+  const assets = Object.fromEntries(names.map(name => [name, {
+    href: `${RELEASE}/pre-release/wrt-feed-45-${name}`, sha256: HASH,
+  }]));
+  const snapshot = { tag: "pre-release", code: 45, packages: {}, assets };
+  catalogs.set("/openwrt-nightly.json", snapshot);
+  t.after(() => catalogs.delete("/openwrt-nightly.json"));
+  for (const name of names) {
+    const r = await request(`/openwrt/nightly/${name}?channel=stable`);
+    assert.equal(r.status, 302);
+    assert.equal(r.headers.get("Location"), assets[name].href);
+  }
+  const installer = await query("?channel=nightly&asset=install.sh&output=tsv");
+  assert.equal(await installer.text(), `install.sh\t${assets["install.sh"].href}\t${HASH}\n`);
+  assert.equal((await request("/openwrt/nightly/latest.json")).status, 404);
+  assert.equal((await request("/openwrt/stable/Packages.gz?channel=nightly")).headers.get("Location"),
+    `${RELEASE}/v2.3.4/Packages.gz`);
+  for (const invalid of [{ ...snapshot, code: 46 }, { ...snapshot, tag: "v2.3.4" }]) {
+    mock.mock.mockImplementationOnce(async () => Response.json(invalid));
+    assert.equal((await request("/openwrt/nightly/Packages.gz")).status, 502);
+  }
+});
+
 test("native Linux feed paths redirect only to the signed GitHub Pages repository", async () => {
   for (const path of ["/apt/dists/stable/InRelease", "/rpm/aarch64/repodata/repomd.xml", "/yumebox-archive-key.asc"]) {
     const feed = await request(path);

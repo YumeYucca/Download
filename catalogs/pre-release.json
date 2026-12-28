@@ -916,8 +916,8 @@
   "assets": {
     "SHA256SUMS": {
       "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/SHA256SUMS",
-      "size": 20126,
-      "sha256": "32a8fe1fd21274f595c3e0f3045621e2143815089c247552210b005679eee26b"
+      "size": 13173,
+      "sha256": "5f25355ca0499459d8bc021b3755249a548a6bcb5ad2040c1afc5646e9ab7761"
     },
     "latest.json": {
       "href": "https://github.com/YumeYucca/YumeBox/releases/download/pre-release/latest.json",

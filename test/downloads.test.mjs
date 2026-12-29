@@ -6,7 +6,7 @@ const ORIGIN = "https://update.yumebox.yumeyuka.moe";
 const RELEASE = "https://github.com/YumeYucca/YumeBox/releases/download";
 const HASH = "1".repeat(64);
 function catalog(tag) {
-  const stamp = tag === "pre-release" ? "261228.9230" : tag;
+  const stamp = tag === "nightly" ? "261228.9230" : tag;
   const apk = `YumeBox-android-arm64-${stamp}.apk`;
   const asset = name => ({ href: `${RELEASE}/${tag}/${name}`, size: 20, sha256: HASH });
   const file = (name, arch, format, firmware) => ({ name, arch, format, ...(firmware && { firmware }), ...asset(name) });
@@ -22,7 +22,7 @@ function catalog(tag) {
 }
 
 const catalogs = new Map([
-  ["/latest.json", catalog("v2.3.4")], ["/pre-release.json", catalog("pre-release")],
+  ["/latest.json", catalog("v2.3.4")], ["/nightly.json", catalog("nightly")],
 ]);
 function useCatalog(t) {
   return t.mock.method(globalThis, "fetch", async url => {
@@ -42,7 +42,7 @@ test("only the latest stable and Nightly catalogs are served", async t => {
   }
   assert.equal(mock.mock.callCount(), 0);
   for (const [search, name] of [["", "latest"], ["?channel=stable", "latest"], ["?channel=release", "latest"],
-    ["?channel=nightly", "pre-release"], ["?channel=ci", "pre-release"]]) {
+    ["?channel=nightly", "nightly"], ["?channel=ci", "nightly"]]) {
     const res = await query(search);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("Access-Control-Allow-Origin"), "*");
@@ -50,9 +50,23 @@ test("only the latest stable and Nightly catalogs are served", async t => {
   }
 });
 
+test("only a missing Nightly catalog falls back to the previous tag", async t => {
+  const mock = useCatalog(t);
+  const url = "?channel=nightly&asset=latest.json&output=redirect";
+  mock.mock.mockImplementationOnce(async () => new Response(null, { status: 404 }));
+  mock.mock.mockImplementationOnce(async () => Response.json(catalog("pre-release")), 1);
+  assert.equal((await query(url)).headers.get("Location"), `${RELEASE}/pre-release/latest.json`);
+  assert.match(mock.mock.calls[1].arguments[0], /\/pre-release\.json\?/);
+  mock.mock.mockImplementationOnce(async () => new Response(null, { status: 503 }));
+  assert.equal((await query(url)).status, 503);
+  mock.mock.mockImplementationOnce(async () => Response.json(catalog("pre-release")));
+  assert.equal((await query(url)).status, 502);
+  assert.equal((await query(url)).headers.get("Location"), `${RELEASE}/nightly/latest.json`);
+});
+
 test("a mismatched channel never serves the other channel's inventory", async t => {
   const mock = useCatalog(t);
-  mock.mock.mockImplementationOnce(async () => Response.json(catalog("pre-release")));
+  mock.mock.mockImplementationOnce(async () => Response.json(catalog("nightly")));
   assert.equal((await query("?channel=stable")).status, 502);
   mock.mock.mockImplementationOnce(async () => Response.json(catalog("v2.3.4")));
   assert.equal((await query("?channel=nightly&platform=android&output=redirect")).status, 502);
@@ -75,7 +89,7 @@ test("installer and update clients can request named assets without using the Gi
   assert.equal(await key.text(), `Packages.gz\t${RELEASE}/v2.3.4/Packages.gz\t${HASH}\n`);
   const update = await request("/api/downloads?channel=nightly&asset=latest.json&output=redirect", "HEAD");
   assert.equal(update.status, 302);
-  assert.equal(update.headers.get("Location"), `${RELEASE}/pre-release/latest.json`);
+  assert.equal(update.headers.get("Location"), `${RELEASE}/nightly/latest.json`);
   const signedFeed = await request("/openwrt/stable/Packages.gz");
   assert.equal(signedFeed.headers.get("Location"), `${RELEASE}/v2.3.4/Packages.gz`);
   assert.equal((await request("/openwrt/stable/no-such-file.sig")).status, 404);
@@ -93,9 +107,9 @@ test("the full Nightly feed stays separate from quick builds and stable", async 
     "yumebox-1.1.0-r45-openwrt-25.12-noarch.apk": "yumebox-1.1.0-r45-openwrt-25.12-noarch.apk",
   };
   const assets = Object.fromEntries(Object.entries(files).map(([name, filename]) => [name, {
-    href: `${RELEASE}/pre-release/${filename}`, sha256: HASH,
+    href: `${RELEASE}/nightly/${filename}`, sha256: HASH,
   }]));
-  const snapshot = { tag: "pre-release", code: 45, packages: {}, assets };
+  const snapshot = { tag: "nightly", code: 45, packages: {}, assets };
   catalogs.set("/openwrt-nightly.json", snapshot);
   t.after(() => catalogs.delete("/openwrt-nightly.json"));
   for (const name of Object.keys(files)) {
@@ -116,16 +130,16 @@ test("the full Nightly feed stays separate from quick builds and stable", async 
 
 test("only signed Nightly feed routes accept the dedicated repository", async t => {
   const mock = useCatalog(t);
-  const root = "https://github.com/YumeYucca/OpenWrt/releases/download/pre-release/";
+  const root = "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/";
   const href = root + "OpenWrt-45-Packages.gz";
-  const feed = { tag: "pre-release", code: 45, packages: {}, assets: { "Packages.gz": { href, sha256: HASH } } };
+  const feed = { tag: "nightly", code: 45, packages: {}, assets: { "Packages.gz": { href, sha256: HASH } } };
   const route = "/openwrt/nightly/Packages.gz";
   mock.mock.mockImplementationOnce(async () => Response.json(feed));
   assert.equal((await request(route)).headers.get("Location"), href);
   feed.assets["Packages.gz"].href = root + "OpenWrt-46-Packages.gz";
   mock.mock.mockImplementationOnce(async () => Response.json(feed));
   assert.equal((await request(route)).status, 502);
-  const app = catalog("pre-release");
+  const app = catalog("nightly");
   app.assets["latest.json"].href = root + "latest.json";
   mock.mock.mockImplementationOnce(async () => Response.json(app));
   assert.equal((await query("?channel=nightly&asset=latest.json&output=redirect")).status, 502);
@@ -135,11 +149,11 @@ test("cached OpenWrt bundles resolve to the main release while feeds stay separa
   const mock = useCatalog(t);
   const name = "YumeBox-openwrt-25.12-x86_64-v1.1.0-261228.9230.tar.gz";
   const href = `https://github.com/YumeYucca/OpenWrt/releases/download/nightly/${name}`;
-  const live = catalog("pre-release");
+  const live = catalog("nightly");
   Object.assign(live.packages.openwrt[1], { name, href });
   const queryString = "?channel=nightly&platform=openwrt&firmware=25.12&arch=x86_64&output=redirect";
   mock.mock.mockImplementationOnce(async () => Response.json(live));
-  assert.equal((await query(queryString)).headers.get("Location"), `${RELEASE}/pre-release/${name}`);
+  assert.equal((await query(queryString)).headers.get("Location"), `${RELEASE}/nightly/${name}`);
   live.packages.openwrt[1].href = href.replace("/nightly/", "/pre-release/");
   mock.mock.mockImplementationOnce(async () => Response.json(live));
   assert.equal((await query(queryString)).status, 502);
@@ -147,16 +161,16 @@ test("cached OpenWrt bundles resolve to the main release while feeds stay separa
 
 test("Nightly routes common and extended opkg and apk targets independently", async t => {
   useCatalog(t);
-  const asset = name => ({ href: `${RELEASE}/pre-release/${name}`, sha256: HASH });
+  const asset = name => ({ href: `${RELEASE}/nightly/${name}`, sha256: HASH });
   const prefix = "/openwrt/nightly/";
-  const full = { tag: "pre-release", code: 40, packages: {}, targets: ["openwrt-24.10/x86_64", "openwrt-24.10/mips_24kc"],
+  const full = { tag: "nightly", code: 40, packages: {}, targets: ["openwrt-24.10/x86_64", "openwrt-24.10/mips_24kc"],
     assets: { "Packages.gz": asset("OpenWrt-40-Packages.gz"), "openwrt-25.12-mips_24kc.adb": asset("OpenWrt-25.12-mips_24kc-40.adb"),
       "old.apk": asset("old.apk") } };
   catalogs.set("/openwrt-nightly.json", full);
   t.after(() => catalogs.delete("/openwrt-nightly.json"));
   async function expectFile(path, filename) {
     const result = await request(prefix + path);
-    assert.equal(result.headers.get("Location"), `${RELEASE}/pre-release/${filename}`);
+    assert.equal(result.headers.get("Location"), `${RELEASE}/nightly/${filename}`);
   }
   await expectFile("openwrt-24.10-x86_64/Packages.gz", "OpenWrt-40-Packages.gz");
   full.common = { code: 44, updated: ["openwrt-24.10/x86_64", "openwrt-25.12/x86_64"],

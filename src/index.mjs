@@ -90,14 +90,20 @@ export default {
 
     // A single catalog switches the signed quick and full indexes atomically.
     const nightlyFeed = nightly && (route || asset === "install.sh" || asset === "feed.json");
-    const name = nightlyFeed ? "openwrt-nightly" : nightly ? "pre-release" : "latest";
-    const source = await fetch(CATALOGS + `${name}.json?schema=2`, {
+    const load = name => fetch(CATALOGS + `${name}.json?schema=2`, {
       redirect: "manual", signal: AbortSignal.timeout(5000),
       cf: { cacheTtlByStatus: { "200-299": 60, "400-599": 0 } },
     }).catch(error => {
       console.warn(`Download catalog fetch failed: ${name}`, error.message);
       return null;
     });
+    let name = nightlyFeed ? "openwrt-nightly" : nightly ? "nightly" : "latest";
+    let source = await load(name);
+    // The first full Nightly publishes its catalog only after verifying all assets.
+    if (name === "nightly" && source?.status === 404) {
+      name = "pre-release";
+      source = await load(name);
+    }
     if (!source?.ok) {
       if (source && source.status !== 404) console.warn(`Download catalog returned HTTP ${source.status}: ${name}`);
       if (source?.status === 404 && nightlyFeed) return failure(404, "download_not_found", head);
@@ -112,15 +118,17 @@ export default {
       }
     }
     // Cached Nightly catalogs may still refer to the temporary archive mirror.
-    if (catalog?.tag === "pre-release") {
+    if (nightly && !nightlyFeed && catalog?.tag === name) {
       for (const file of catalog.packages?.openwrt ?? []) {
         if (NAME.test(file.name) && file.name.startsWith("YumeBox-openwrt-") && file.name.endsWith(".tar.gz") &&
             file.href === `${FEED_RELEASE}nightly/${file.name}`) {
-          file.href = `${RELEASE}pre-release/${file.name}`;
+          file.href = `${RELEASE}${name}/${file.name}`;
         }
       }
     }
-    if (!catalog?.packages || (nightly ? catalog.tag !== "pre-release" : !/^v\d+\.\d+\.\d+$/.test(catalog.tag))) {
+    const validTag = nightlyFeed ? ["nightly", "pre-release"].includes(catalog?.tag) :
+      nightly ? catalog?.tag === name : /^v\d+\.\d+\.\d+$/.test(catalog?.tag);
+    if (!catalog?.packages || !validTag) {
       return failure(502, "invalid_catalog", head);
     }
     if (!asset && !platform && !filters.length) return json(catalog, head);

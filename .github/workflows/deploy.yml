@@ -32,9 +32,11 @@ jobs:
       - name: Require both channels before binding the production host
         run: |
           jq -e '.tag | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")' catalogs/latest.json
-          jq -e '.tag == "pre-release"' catalogs/pre-release.json
+          tag=nightly
+          if [[ ! -f catalogs/nightly.json ]]; then tag=pre-release; fi
+          jq -e --arg tag "$tag" '.tag == $tag' "catalogs/$tag.json"
           jq -e '(.packages.android | length) == 1' catalogs/latest.json
-          jq -e '(.packages.android | length) == 1 and (.assets["latest.json"].href | type) == "string"' catalogs/pre-release.json
+          jq -e '(.packages.android | length) == 1 and (.assets["latest.json"].href | type) == "string"' "catalogs/$tag.json"
       - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7.2.0
         with:

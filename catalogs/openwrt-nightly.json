@@ -714,14 +714,14 @@
   "retained": [
     {
       "version": "1.1.0",
-      "code": 9452,
+      "code": 9467,
       "quick": true,
       "kernel": "yumebox-kernel"
     }
   ],
   "common": {
     "version": "1.1.0",
-    "code": 9467,
+    "code": 9470,
     "channel": "nightly",
     "keys": {
       "key-build.pub": "612791f1ecf422fa83cdc5c91b2152a3d957a43d881a78a74b6498845f5bcd15",
@@ -810,143 +810,143 @@
       "openwrt-25.12/aarch64_cortex-a76"
     ],
     "tag": "nightly",
-    "run": "52497002890",
+    "run": "52550905070",
     "packages": {},
     "assets": {
       "Packages.gz": {
-        "size": 992,
-        "sha256": "b094b2b7bed99e6fbfc157fde2523d3e010cba60382a0008432ca383ae5257b5",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9467-Packages.gz"
+        "size": 996,
+        "sha256": "a3cee5b146be44ac8871306af4c835ceaeedcdb8482a3ca824b3282a0ba2fe28",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9470-Packages.gz"
       },
       "Packages.sig": {
         "size": 151,
-        "sha256": "754b202866cfe7650efeb6fcee5619c20df7ba5bea4a1276e495d290e8309f16",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9467-Packages.sig"
+        "sha256": "9bc7081710bc962c43769d8df11cbb25516cd66a117106e1781c2866b473c264",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9470-Packages.sig"
       },
       "feed.json": {
         "size": 3124,
-        "sha256": "042b1ecacd5487a93d536bc3a052665b72f96cd66fa9f4264dae164637777a0d",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9467-feed.json"
+        "sha256": "69f8ce674febba7aefaac3c8fdbaf2254451fd579ff1fd0505f71524f9bbeff2",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9470-feed.json"
       },
       "install.sh": {
         "size": 6026,
         "sha256": "7352d503060e9126ae37cad1c3b3922d8bf07ede34cab112b02f33a899f362a7",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9467-install.sh"
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9470-install.sh"
       },
       "key-build.pub": {
         "size": 108,
         "sha256": "612791f1ecf422fa83cdc5c91b2152a3d957a43d881a78a74b6498845f5bcd15",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9467-key-build.pub"
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9470-key-build.pub"
       },
-      "luci-app-yumebox-1.1.0-r9467-openwrt-25.12-noarch.apk": {
-        "size": 12119,
-        "sha256": "84b33ae505e91f8504bb551926b11f767fd438afe343c44a7908d15571802175",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/luci-app-yumebox-1.1.0-r9467-openwrt-25.12-noarch.apk"
+      "luci-app-yumebox-1.1.0-r9470-openwrt-25.12-noarch.apk": {
+        "size": 12118,
+        "sha256": "136156ccee2232dc446ec75ac4f43814bf1b9b4fe59db8fcf5300dc728ef9b5e",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/luci-app-yumebox-1.1.0-r9470-openwrt-25.12-noarch.apk"
       },
-      "luci-app-yumebox_1.1.0-r9467_all.ipk": {
-        "size": 12074,
-        "sha256": "b150a26167fef3d8e114a891ccd9c6c39a67ca35f92e0408ca211f3265adc6d2",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/luci-app-yumebox_1.1.0-r9467_all.ipk"
+      "luci-app-yumebox_1.1.0-r9470_all.ipk": {
+        "size": 12075,
+        "sha256": "eecdfc6cfc7a3affef739e39856cfaf55f701510342bbb99c1867fb7a27fc1b3",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/luci-app-yumebox_1.1.0-r9470_all.ipk"
       },
       "openwrt-25.12-aarch64_cortex-a53.adb": {
-        "size": 1625,
-        "sha256": "4e6135d967f336e14a76957254e9d875df1d51a60b51786b076de0db8658bf70",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-aarch64_cortex-a53-9467.adb"
+        "size": 1628,
+        "sha256": "fa332692b09e1c4f53caf904ea038a3bb08b7464e598deadd96229c9d3da9079",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-aarch64_cortex-a53-9470.adb"
       },
       "openwrt-25.12-aarch64_cortex-a72.adb": {
-        "size": 1621,
-        "sha256": "3b7e5600a5d370845baf8741d7f219901994f18c39aed5a1178d565039f4e59c",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-aarch64_cortex-a72-9467.adb"
+        "size": 1628,
+        "sha256": "5439610a5674722ae9c81e1cd83ebb9b2973af40d90011317b8cbd7ceac3c210",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-aarch64_cortex-a72-9470.adb"
       },
       "openwrt-25.12-aarch64_cortex-a76.adb": {
-        "size": 1623,
-        "sha256": "5622df8bcbcd022de50109e80634f4abce84e84f40ffe53808b6c278e837509f",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-aarch64_cortex-a76-9467.adb"
+        "size": 1628,
+        "sha256": "8ab3066b8aba63a85c12300ab9c1d47b42f8fc7e304db7e99367b191d3f8baaa",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-aarch64_cortex-a76-9470.adb"
       },
       "openwrt-25.12-aarch64_generic.adb": {
-        "size": 1626,
-        "sha256": "5b437a437bb79b3086c9b01243f800f6d65c6c9b3d5ef2e0cf6307a3eb9dc66b",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-aarch64_generic-9467.adb"
+        "size": 1633,
+        "sha256": "e6159e01c253b70ee3948815a9e6d99aa19cb6001fd1c4a303dcf45103591622",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-aarch64_generic-9470.adb"
       },
       "openwrt-25.12-x86_64.adb": {
-        "size": 1625,
-        "sha256": "c7f3e83fc9d339e6eb18a6ecd25eab22a49a76c0ac5b615857d6093748542f77",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-x86_64-9467.adb"
+        "size": 1623,
+        "sha256": "bc3b25e4ff5b5d696b1ca9d6b0f6adf559964b83e9ed039056a34159036ae191",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-25.12-x86_64-9470.adb"
       },
       "public-key.pem": {
         "size": 800,
         "sha256": "5c49dd8dd00d46dbaae2ae0e6e59a7ea961564782dce48fc5ae1becb4ea2b748",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9467-public-key.pem"
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/OpenWrt-common-9470-public-key.pem"
       },
-      "yumebox-1.1.0-r9467-openwrt-25.12-noarch.apk": {
-        "size": 29544,
-        "sha256": "88a5b9190eb4f7b1fe00ccc27af9d3651cbce4b85b460252da025f021611c547",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-1.1.0-r9467-openwrt-25.12-noarch.apk"
+      "yumebox-1.1.0-r9470-openwrt-25.12-noarch.apk": {
+        "size": 29546,
+        "sha256": "c8db997b3f57a1f0977254e7e8e123782ef9c822e3c9c628e8df17496d9e5cd4",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-1.1.0-r9470-openwrt-25.12-noarch.apk"
       },
-      "yumebox-dashboard-1.1.0-r9467-openwrt-25.12-noarch.apk": {
-        "size": 12669658,
-        "sha256": "bcc2d845f0f3fbd10807b08e8980864dfbaa97d93399c2b572954b89892d42c3",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-dashboard-1.1.0-r9467-openwrt-25.12-noarch.apk"
+      "yumebox-dashboard-1.1.0-r9470-openwrt-25.12-noarch.apk": {
+        "size": 12670501,
+        "sha256": "ec75537605da8b8d3536b2ba724a5ae614dc58353cf8a21a3b44de819082e764",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-dashboard-1.1.0-r9470-openwrt-25.12-noarch.apk"
       },
-      "yumebox-dashboard_1.1.0-r9467_all.ipk": {
-        "size": 12671676,
-        "sha256": "6039c51aa92116a38e008eb32e16527a6dd85dcf9923cdd7606e5b8f28675114",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-dashboard_1.1.0-r9467_all.ipk"
+      "yumebox-dashboard_1.1.0-r9470_all.ipk": {
+        "size": 12672133,
+        "sha256": "f8685421a21efe1de0850635bd7bd024e89d05d071418a0ceae6193acc2efbad",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-dashboard_1.1.0-r9470_all.ipk"
       },
-      "yumebox-kernel-1.1.0-r9467-openwrt-25.12-aarch64_cortex-a53.apk": {
+      "yumebox-kernel-1.1.0-r9470-openwrt-25.12-aarch64_cortex-a53.apk": {
+        "size": 25894046,
+        "sha256": "b416d0bc8a92e7d28de71e54a8bf5b0c986531eb3c1b8618e0247cfd0b5601cf",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9470-openwrt-25.12-aarch64_cortex-a53.apk"
+      },
+      "yumebox-kernel-1.1.0-r9470-openwrt-25.12-aarch64_cortex-a72.apk": {
+        "size": 25894046,
+        "sha256": "bf5795eeafdb72b47f52cd924f92ce3aaeac837aed6d8be5202e746e0cfbb18f",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9470-openwrt-25.12-aarch64_cortex-a72.apk"
+      },
+      "yumebox-kernel-1.1.0-r9470-openwrt-25.12-aarch64_cortex-a76.apk": {
         "size": 25894049,
-        "sha256": "e101cfeebfd115bfbda570812685f1bae61ffb810df360f908e8c806f80635db",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9467-openwrt-25.12-aarch64_cortex-a53.apk"
+        "sha256": "d320e33633ceba04ac2f976a8d41886c0ac828c8c009ed461b5d8a6b503282f2",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9470-openwrt-25.12-aarch64_cortex-a76.apk"
       },
-      "yumebox-kernel-1.1.0-r9467-openwrt-25.12-aarch64_cortex-a72.apk": {
-        "size": 25894047,
-        "sha256": "76e65d28857693d6cf712f74d6197ea88568d4989587e46c8015124244daafe1",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9467-openwrt-25.12-aarch64_cortex-a72.apk"
+      "yumebox-kernel-1.1.0-r9470-openwrt-25.12-aarch64_generic.apk": {
+        "size": 25894028,
+        "sha256": "baf7090020a9b1fb49152d84b41a719681ba585166f8140623bca90f952ac327",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9470-openwrt-25.12-aarch64_generic.apk"
       },
-      "yumebox-kernel-1.1.0-r9467-openwrt-25.12-aarch64_cortex-a76.apk": {
-        "size": 25894048,
-        "sha256": "809b7f844c2876836dce299d122f6d5b7229ccb2ff80171588d8c43004db02bf",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9467-openwrt-25.12-aarch64_cortex-a76.apk"
+      "yumebox-kernel-1.1.0-r9470-openwrt-25.12-x86_64.apk": {
+        "size": 28510870,
+        "sha256": "983410967f336fd830779c18a35f85daec5628ccd919f383f7c6d23a32f353f7",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9470-openwrt-25.12-x86_64.apk"
       },
-      "yumebox-kernel-1.1.0-r9467-openwrt-25.12-aarch64_generic.apk": {
-        "size": 25894041,
-        "sha256": "e2ff28c03a9e658effb0045c1c204df4e9f22b5f01e74fb8754679eb685828fa",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9467-openwrt-25.12-aarch64_generic.apk"
-      },
-      "yumebox-kernel-1.1.0-r9467-openwrt-25.12-x86_64.apk": {
-        "size": 28510869,
-        "sha256": "ed988b9713b25a4eb0bce439104cdcd84de5f9d9cc0a42bc04625ca3a14b7a3b",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel-1.1.0-r9467-openwrt-25.12-x86_64.apk"
-      },
-      "yumebox-kernel_1.1.0-r9467_aarch64_cortex-a53.ipk": {
+      "yumebox-kernel_1.1.0-r9470_aarch64_cortex-a53.ipk": {
         "size": 26007165,
-        "sha256": "aed480e28fcd6dae40768ac8f8934cb7c5cdb899887ea29243e017862722ba0a",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9467_aarch64_cortex-a53.ipk"
+        "sha256": "9067acd76fa5679ff4620bb7ddde11c5f7e728c396ca8f56e0c3398cb9b2dd0f",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9470_aarch64_cortex-a53.ipk"
       },
-      "yumebox-kernel_1.1.0-r9467_aarch64_cortex-a72.ipk": {
+      "yumebox-kernel_1.1.0-r9470_aarch64_cortex-a72.ipk": {
         "size": 26007166,
-        "sha256": "784d83a135e27f36a7485a470c6ea1c6527999ef163310fd1aac0d80564d04cd",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9467_aarch64_cortex-a72.ipk"
+        "sha256": "d5113377d1f06e50fe5e174b1304d1cd4f5f63f3518816b102144806994ee4c6",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9470_aarch64_cortex-a72.ipk"
       },
-      "yumebox-kernel_1.1.0-r9467_aarch64_cortex-a76.ipk": {
-        "size": 26007165,
-        "sha256": "b0d2cd5ddf468e19af83776faae99911aceb84f0bef3ad62a4b8b43f375afc34",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9467_aarch64_cortex-a76.ipk"
+      "yumebox-kernel_1.1.0-r9470_aarch64_cortex-a76.ipk": {
+        "size": 26007164,
+        "sha256": "a08f839a57c607d43b8373e8b54f3b848cd39a48a712badd1e23d14d71e42121",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9470_aarch64_cortex-a76.ipk"
       },
-      "yumebox-kernel_1.1.0-r9467_aarch64_generic.ipk": {
+      "yumebox-kernel_1.1.0-r9470_aarch64_generic.ipk": {
         "size": 26007161,
-        "sha256": "e11b81c51784280583f9b55584f1e1d784681b19140f476525a28cea5863ab74",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9467_aarch64_generic.ipk"
+        "sha256": "4b6da53d16c0e4d65516da9b0855e732674fee1e7a54cee1230c92c2adf80032",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9470_aarch64_generic.ipk"
       },
-      "yumebox-kernel_1.1.0-r9467_x86_64.ipk": {
+      "yumebox-kernel_1.1.0-r9470_x86_64.ipk": {
         "size": 28700969,
-        "sha256": "b08dfbfe07876cbf9653a397a50e8d6ea9efa5f28927d203fa1452af685c687b",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9467_x86_64.ipk"
+        "sha256": "8f86389f4537860c129dea32ff5452017d42684b3db81367c5d6f75c709fe5b8",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox-kernel_1.1.0-r9470_x86_64.ipk"
       },
-      "yumebox_1.1.0-r9467_all.ipk": {
-        "size": 29380,
-        "sha256": "3ec19fec43dcb987b63b6250f504396462575e585839899050b157b705813947",
-        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox_1.1.0-r9467_all.ipk"
+      "yumebox_1.1.0-r9470_all.ipk": {
+        "size": 29381,
+        "sha256": "c9cd7aa957e8b092dc30e6fa52a8d6448afae7dd144f2e6e1f551c8ecac9b297",
+        "href": "https://github.com/YumeYucca/OpenWrt/releases/download/nightly/yumebox_1.1.0-r9470_all.ipk"
       }
     }
   }

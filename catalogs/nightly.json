@@ -13,138 +13,138 @@
     ],
     "linux": [
       {
-        "name": "YumeBox-linux-amd64-261229.9467.AppImage",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-amd64-261229.9467.AppImage",
+        "name": "YumeBox-linux-amd64-261229.9470.AppImage",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-amd64-261229.9470.AppImage",
         "size": 70093304,
         "arch": "amd64",
         "format": "AppImage",
-        "sha256": "ccea15915b10c5924298a7634c9f54eb79274aa3bfdefb63b313289f620b0b05"
+        "sha256": "01f52d4fe3efbe4e8fde10b21011d1d99b937e2121e5866ad90ef005a86cc4aa"
       },
       {
-        "name": "YumeBox-linux-amd64-261229.9467.deb",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-amd64-261229.9467.deb",
-        "size": 75035538,
+        "name": "YumeBox-linux-amd64-261229.9470.deb",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-amd64-261229.9470.deb",
+        "size": 75036184,
         "arch": "amd64",
         "format": "deb",
-        "sha256": "b3e7ce5db629cf027e636a37968cb4bdd15d8ba7cadbbeab9b6324b5ecf0adc3"
+        "sha256": "a4727608a15ac5cdfcf4bfeacddea398370c526f9f1c69afe7042d5f1d252ae9"
       },
       {
-        "name": "YumeBox-linux-amd64-261229.9467.rpm",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-amd64-261229.9467.rpm",
-        "size": 75038599,
+        "name": "YumeBox-linux-amd64-261229.9470.rpm",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-amd64-261229.9470.rpm",
+        "size": 75040089,
         "arch": "amd64",
         "format": "rpm",
-        "sha256": "4f5d07590eb9e6bc66ce7206ad16ca9f064da78e8a6b4e355c4b8fd0442011aa"
+        "sha256": "7f7ed0da211bb5ca4b6ce8bfeac6cb0969a4b8fe3a864fec64e6d1f5c479dfaf"
       },
       {
-        "name": "YumeBox-linux-amd64-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-amd64-261229.9467.tar.gz",
-        "size": 74971558,
+        "name": "YumeBox-linux-amd64-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-amd64-261229.9470.tar.gz",
+        "size": 74972468,
         "arch": "amd64",
         "format": "tar.gz",
-        "sha256": "a401e9be22e8567ebbbc311d7835bbd89642a7f1e0de8d1d836c30b82a6a88ac"
+        "sha256": "fce83acb08f4e9a1ca698e3f322504cbac532a5a0348d7c6e073f18e28aa6d63"
       },
       {
-        "name": "YumeBox-linux-arm64-261229.9467.AppImage",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-arm64-261229.9467.AppImage",
-        "size": 66279944,
+        "name": "YumeBox-linux-arm64-261229.9470.AppImage",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-arm64-261229.9470.AppImage",
+        "size": 66284040,
         "arch": "arm64",
         "format": "AppImage",
-        "sha256": "f019143178c905ac64f9255d0058a6feb4ef23b465f88dc62a09f1d845512c4e"
+        "sha256": "e56d7febe6317e535cf6f7e778cae53ef6d7c4fb6cbc9bc16a34ec02ad7d4fc3"
       },
       {
-        "name": "YumeBox-linux-arm64-261229.9467.deb",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-arm64-261229.9467.deb",
-        "size": 71373498,
+        "name": "YumeBox-linux-arm64-261229.9470.deb",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-arm64-261229.9470.deb",
+        "size": 71375522,
         "arch": "arm64",
         "format": "deb",
-        "sha256": "6099a9063693a742e9119df87453a29ef2bdc523042273f48f4191638e3a02db"
+        "sha256": "fffbdd01393be8c5eea41e9de86e039bb58da0f7b152710f914d4b5f1b06798b"
       },
       {
-        "name": "YumeBox-linux-arm64-261229.9467.rpm",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-arm64-261229.9467.rpm",
-        "size": 71374954,
+        "name": "YumeBox-linux-arm64-261229.9470.rpm",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-arm64-261229.9470.rpm",
+        "size": 71376370,
         "arch": "arm64",
         "format": "rpm",
-        "sha256": "cea2348e032859d5c5d5fbb043f943a8cb85f2f7d3e7330acf3b8b9486a0a6a9"
+        "sha256": "e188d6706b9de1c7db593ae6ddd53596ee3aac5345b94a5411af1a9b0651b671"
       },
       {
-        "name": "YumeBox-linux-arm64-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-arm64-261229.9467.tar.gz",
-        "size": 71308550,
+        "name": "YumeBox-linux-arm64-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-linux-arm64-261229.9470.tar.gz",
+        "size": 71309739,
         "arch": "arm64",
         "format": "tar.gz",
-        "sha256": "b30a4e119eee8629651c783602c0b6edbe7bb7e170e6053a9af76c9b69cba927"
+        "sha256": "ecb475a3d4fad4fd622a8380e4205c27612de22e85aa7557021daec278c4e233"
       }
     ],
     "macos": [
       {
-        "name": "YumeBox-macos-amd64-261229.9467.dmg",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-amd64-261229.9467.dmg",
-        "size": 75881683,
+        "name": "YumeBox-macos-amd64-261229.9470.dmg",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-amd64-261229.9470.dmg",
+        "size": 75881686,
         "arch": "amd64",
         "format": "dmg",
-        "sha256": "692afc27557047bc7780fd80a0ace23fe6839f7598da2b876e346d4093405880"
+        "sha256": "18654e2a2777b62c3512f05319a42e680aeda960b3dd88e53ec3b7c56c92b8eb"
       },
       {
-        "name": "YumeBox-macos-amd64-261229.9467.pkg",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-amd64-261229.9467.pkg",
-        "size": 77557141,
+        "name": "YumeBox-macos-amd64-261229.9470.pkg",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-amd64-261229.9470.pkg",
+        "size": 77557139,
         "arch": "amd64",
         "format": "pkg",
-        "sha256": "79dc326bc8da3c3c429c374a4a2775d2530740404cfac6ff81e3e2047d10ec1a"
+        "sha256": "9a470f861610ffed45efbbdae4a7c07e679f992aace381c6f9e1cd89068ca8a6"
       },
       {
-        "name": "YumeBox-macos-amd64-261229.9467.zip",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-amd64-261229.9467.zip",
-        "size": 75155806,
+        "name": "YumeBox-macos-amd64-261229.9470.zip",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-amd64-261229.9470.zip",
+        "size": 75155804,
         "arch": "amd64",
         "format": "zip",
-        "sha256": "740961931f3849bd05ad375aabe156a36c6e2e8e405d7d5ff97d36256f2cdb08"
+        "sha256": "6b6cc1a89dc4e69129278e10cfd9f71c3540f44bae1f2ec0db2a2cc086c975ee"
       },
       {
-        "name": "YumeBox-macos-arm64-261229.9467.dmg",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-arm64-261229.9467.dmg",
-        "size": 72015567,
+        "name": "YumeBox-macos-arm64-261229.9470.dmg",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-arm64-261229.9470.dmg",
+        "size": 72015574,
         "arch": "arm64",
         "format": "dmg",
-        "sha256": "c1753a0b81555fef3b4d1527285ef2dac692afe4b4ac0754500081b81e0ef039"
+        "sha256": "e131f5860336ad618d4397dcca9b09eadaa820d57c88bc16cc2a8f5946d896d6"
       },
       {
-        "name": "YumeBox-macos-arm64-261229.9467.pkg",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-arm64-261229.9467.pkg",
-        "size": 73461455,
+        "name": "YumeBox-macos-arm64-261229.9470.pkg",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-arm64-261229.9470.pkg",
+        "size": 73461439,
         "arch": "arm64",
         "format": "pkg",
-        "sha256": "25a98032726dfe8d744f5976dfb1e0ae30e895135613f30d752af784b7c9b616"
+        "sha256": "21fe24d1b288c3cf64174a63045e3881ab60d7dd7d6eb4022094d027a9c9b031"
       },
       {
-        "name": "YumeBox-macos-arm64-261229.9467.zip",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-arm64-261229.9467.zip",
-        "size": 71056567,
+        "name": "YumeBox-macos-arm64-261229.9470.zip",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-arm64-261229.9470.zip",
+        "size": 71056584,
         "arch": "arm64",
         "format": "zip",
-        "sha256": "8a693b0d303160ce60a01b00aa429bae3628d34c5b6775a9a7837e1969dc241e"
+        "sha256": "485fb616108d14d7b671145286ab09577a6274943dbf4520ca4eb96acac76ac1"
       }
     ],
     "openwrt": [
       {
-        "name": "YumeBox-openwrt-aarch64_cortex-a53-24.10-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a53-24.10-261229.9467.tar.gz",
-        "size": 38735083,
+        "name": "YumeBox-openwrt-aarch64_cortex-a53-24.10-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a53-24.10-261229.9470.tar.gz",
+        "size": 38735528,
         "arch": "aarch64_cortex-a53",
         "format": "tar.gz",
         "firmware": "24.10",
-        "sha256": "601929d7b2d4fb9c8f6eb153945afb31e18099db0c488b9768834f0a95e579ff"
+        "sha256": "cfa9bad19ff077d375063619507bd11e4053430194341d0004c6e7d90b8ca53a"
       },
       {
-        "name": "YumeBox-openwrt-aarch64_cortex-a53-25.12-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a53-25.12-261229.9467.tar.gz",
-        "size": 38577457,
+        "name": "YumeBox-openwrt-aarch64_cortex-a53-25.12-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a53-25.12-261229.9470.tar.gz",
+        "size": 38578447,
         "arch": "aarch64_cortex-a53",
         "format": "tar.gz",
         "firmware": "25.12",
-        "sha256": "f15d82ec67fc010ff1809fbba6b27dffbf323b789b2f5947dd7a245d48318e9f"
+        "sha256": "d02861e155ac82e08e71ab7fea80aa0de96eda06a9f0b9cddac53eaab12c9a5e"
       },
       {
         "name": "YumeBox-openwrt-aarch64_cortex-a53-SNAPSHOT-261229.9290.tar.gz",
@@ -156,22 +156,22 @@
         "sha256": "d14c8f9fe448279e2e8d9f190becdc7a18bdd12d4e6a08f075a4616563c4f3ce"
       },
       {
-        "name": "YumeBox-openwrt-aarch64_cortex-a72-24.10-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a72-24.10-261229.9467.tar.gz",
-        "size": 38735105,
+        "name": "YumeBox-openwrt-aarch64_cortex-a72-24.10-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a72-24.10-261229.9470.tar.gz",
+        "size": 38735508,
         "arch": "aarch64_cortex-a72",
         "format": "tar.gz",
         "firmware": "24.10",
-        "sha256": "0e7693d1c02e6d58808b437309ae454e22ac4ca6105293d4c82ceb1046919961"
+        "sha256": "807cc9a97b03f1853909018a1752cd39c61b760c776ae1132f7c9b3b7bf41415"
       },
       {
-        "name": "YumeBox-openwrt-aarch64_cortex-a72-25.12-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a72-25.12-261229.9467.tar.gz",
-        "size": 38577493,
+        "name": "YumeBox-openwrt-aarch64_cortex-a72-25.12-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a72-25.12-261229.9470.tar.gz",
+        "size": 38578640,
         "arch": "aarch64_cortex-a72",
         "format": "tar.gz",
         "firmware": "25.12",
-        "sha256": "e6c51c4038a3111f6c3a7c5feaa3663dfcf3a75d946208204dbbe51455f98491"
+        "sha256": "355f9f8c0373e5e8d444c79fa109b1101ead06185a28e82dc2037c8b98b2d683"
       },
       {
         "name": "YumeBox-openwrt-aarch64_cortex-a72-SNAPSHOT-261229.9290.tar.gz",
@@ -183,22 +183,22 @@
         "sha256": "f269617044d82bce185bc5b9f095d4385c9b46b28f8ee7f43c63737445677ba2"
       },
       {
-        "name": "YumeBox-openwrt-aarch64_cortex-a76-24.10-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a76-24.10-261229.9467.tar.gz",
-        "size": 38735095,
+        "name": "YumeBox-openwrt-aarch64_cortex-a76-24.10-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a76-24.10-261229.9470.tar.gz",
+        "size": 38735499,
         "arch": "aarch64_cortex-a76",
         "format": "tar.gz",
         "firmware": "24.10",
-        "sha256": "3b6e9000e379147123754a19595663337c0322d313882aba786d781eff8b39e0"
+        "sha256": "5cb1905267ee6374fba0133caae6be804262388ff275bc4aa02290717d6f6f53"
       },
       {
-        "name": "YumeBox-openwrt-aarch64_cortex-a76-25.12-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a76-25.12-261229.9467.tar.gz",
-        "size": 38577384,
+        "name": "YumeBox-openwrt-aarch64_cortex-a76-25.12-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_cortex-a76-25.12-261229.9470.tar.gz",
+        "size": 38578390,
         "arch": "aarch64_cortex-a76",
         "format": "tar.gz",
         "firmware": "25.12",
-        "sha256": "cc9c09e39fa12d95341e9888c6fa59e0a14d5430b0d1e0bd83e7151810f06a38"
+        "sha256": "09a478cf4fb146fb3fa5a1acc674eed85987fe8949b57268ce6132d482e308dd"
       },
       {
         "name": "YumeBox-openwrt-aarch64_cortex-a76-SNAPSHOT-261229.9290.tar.gz",
@@ -210,22 +210,22 @@
         "sha256": "e8d8e5759ffec05a6b44fd4a09344580b20d96c027d9cfb7350c62af80fa0a47"
       },
       {
-        "name": "YumeBox-openwrt-aarch64_generic-24.10-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_generic-24.10-261229.9467.tar.gz",
-        "size": 38735089,
+        "name": "YumeBox-openwrt-aarch64_generic-24.10-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_generic-24.10-261229.9470.tar.gz",
+        "size": 38735488,
         "arch": "aarch64_generic",
         "format": "tar.gz",
         "firmware": "24.10",
-        "sha256": "fa39ff0db806000a9e5f9d306e0bd144f3f0a5d99ef42f0cde1603693a17cbeb"
+        "sha256": "ddb39fb0951d90bf1aa6036752b3c0c5643d215ab47c67bbbb2dafda2d91578f"
       },
       {
-        "name": "YumeBox-openwrt-aarch64_generic-25.12-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_generic-25.12-261229.9467.tar.gz",
-        "size": 38577615,
+        "name": "YumeBox-openwrt-aarch64_generic-25.12-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-aarch64_generic-25.12-261229.9470.tar.gz",
+        "size": 38578871,
         "arch": "aarch64_generic",
         "format": "tar.gz",
         "firmware": "25.12",
-        "sha256": "e8e0beff294a247d4b8e179fa68fb56711573094f14ca6b95aaa08edbc16d603"
+        "sha256": "c12ca2a17c018dc4c18fe96ff503add970d7bfbf77202618f89f7ef772f8140c"
       },
       {
         "name": "YumeBox-openwrt-aarch64_generic-SNAPSHOT-261229.9290.tar.gz",
@@ -705,22 +705,22 @@
         "sha256": "6057d56793b1fbaef18ef1d5ccae6148dbe9cbbb4902813f60bd63f637080447"
       },
       {
-        "name": "YumeBox-openwrt-x86_64-24.10-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-x86_64-24.10-261229.9467.tar.gz",
-        "size": 41429651,
+        "name": "YumeBox-openwrt-x86_64-24.10-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-x86_64-24.10-261229.9470.tar.gz",
+        "size": 41430064,
         "arch": "x86_64",
         "format": "tar.gz",
         "firmware": "24.10",
-        "sha256": "0883b29424cea1ec7701d2a17d2259e7296fa0a49f7e002eadcb9979ba4ee2cf"
+        "sha256": "bb757597a2e06e9b28275ed21fcf377d9b4b17446beb3b77c3ef893fe5268119"
       },
       {
-        "name": "YumeBox-openwrt-x86_64-25.12-261229.9467.tar.gz",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-x86_64-25.12-261229.9467.tar.gz",
-        "size": 41187696,
+        "name": "YumeBox-openwrt-x86_64-25.12-261229.9470.tar.gz",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-openwrt-x86_64-25.12-261229.9470.tar.gz",
+        "size": 41188324,
         "arch": "x86_64",
         "format": "tar.gz",
         "firmware": "25.12",
-        "sha256": "6fa7e5f7530ccdca43be5f37f58c650038dfba969bc763daf63d61e269778f80"
+        "sha256": "eab233bca69f74d1590a73f8c17b68b43ec740b01b227512605a03b24258c964"
       },
       {
         "name": "YumeBox-openwrt-x86_64-SNAPSHOT-261229.9290.tar.gz",
@@ -734,46 +734,46 @@
     ],
     "web": [
       {
-        "name": "YumeBox-web-261229.9467.zip",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-web-261229.9467.zip",
-        "size": 12669231,
+        "name": "YumeBox-web-261229.9470.zip",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-web-261229.9470.zip",
+        "size": 12669228,
         "arch": "",
         "format": "zip",
-        "sha256": "b618be2b72ff846484b7e90c64fbbecdcf983d15d271b28bf2dccfe29072d96d"
+        "sha256": "5c652440e9aeaf55c56d63a6fe69e457037f12e7ed102b5a0f0db31438b73af9"
       }
     ],
     "windows": [
       {
-        "name": "YumeBox-windows-amd64-261229.9467.exe",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-amd64-261229.9467.exe",
-        "size": 57873401,
+        "name": "YumeBox-windows-amd64-261229.9470.exe",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-amd64-261229.9470.exe",
+        "size": 57872499,
         "arch": "amd64",
         "format": "exe",
-        "sha256": "f0c393b7fbdabc6d426834aa438436f0caa6e4a10936ced4c33a0c1c397bcef1"
+        "sha256": "54962e25696e8e48b6a4f1b6c5ef0225ea06be99487de7d7dfb95b9f9b138d06"
       },
       {
-        "name": "YumeBox-windows-amd64-261229.9467.zip",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-amd64-261229.9467.zip",
-        "size": 75216759,
+        "name": "YumeBox-windows-amd64-261229.9470.zip",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-amd64-261229.9470.zip",
+        "size": 75216777,
         "arch": "amd64",
         "format": "zip",
-        "sha256": "e356deecee66af2179937b1a6d1f8d7bc4c509eca04c0f4d77080b3966cb28f2"
+        "sha256": "9b0a4bd01b00315ff67679f26cd008fea349eed3385f659bbfb0f4ff372cfc9d"
       },
       {
-        "name": "YumeBox-windows-arm64-261229.9467.exe",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-arm64-261229.9467.exe",
-        "size": 53154817,
+        "name": "YumeBox-windows-arm64-261229.9470.exe",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-arm64-261229.9470.exe",
+        "size": 53144014,
         "arch": "arm64",
         "format": "exe",
-        "sha256": "6a293fb697ba1bf5ef08952a954e8ae951554b89365d0548abe60fd610629781"
+        "sha256": "476dbf58bec71181b2846591554829a1c3134a75f7212096503b7364c3f8e93b"
       },
       {
-        "name": "YumeBox-windows-arm64-261229.9467.zip",
-        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-arm64-261229.9467.zip",
-        "size": 70911716,
+        "name": "YumeBox-windows-arm64-261229.9470.zip",
+        "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-arm64-261229.9470.zip",
+        "size": 70911703,
         "arch": "arm64",
         "format": "zip",
-        "sha256": "b6c0335e9ece73b2d65aa6d6c5029d9379ef0abdcb3e9813e3ec92cfd416c41d"
+        "sha256": "3c12878622c1cd44738e5c200e4848289565d8a9c859cb7e3f352d40be5a2573"
       }
     ]
   },
@@ -782,32 +782,32 @@
     "SHA256SUMS": {
       "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/SHA256SUMS",
       "size": 11003,
-      "sha256": "6562f3bcd4c970546daf6eba5eb9f029d1cb6741997e3a3677dc6ad138f7a486"
+      "sha256": "51862ed1e2c219d0028809157a7d2f68806ccea487f2247dde30f39fa886e585"
     },
-    "YumeBox-macos-amd64-261229.9467.tar.gz": {
-      "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-amd64-261229.9467.tar.gz",
-      "size": 75157358,
-      "sha256": "b9f90a2a1ce1b40b340a5287e8c95710b15a3ca16413019cb82732795405498b"
+    "YumeBox-macos-amd64-261229.9470.tar.gz": {
+      "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-amd64-261229.9470.tar.gz",
+      "size": 75157363,
+      "sha256": "7420d5b67c2e4542471cca5d613427cc36096f995018757c2d2b9251fcf46093"
     },
-    "YumeBox-macos-arm64-261229.9467.tar.gz": {
-      "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-arm64-261229.9467.tar.gz",
-      "size": 71050319,
-      "sha256": "5e969fe98f29eef50e913e7963e6b0d107704e353246e442819f5af70269e4ba"
+    "YumeBox-macos-arm64-261229.9470.tar.gz": {
+      "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-macos-arm64-261229.9470.tar.gz",
+      "size": 71050297,
+      "sha256": "34690932eda5f5cb9070f427b87971fe5b36886cca9dbad10d136a7e7906921a"
     },
-    "YumeBox-windows-amd64-261229.9467.tar.gz": {
-      "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-amd64-261229.9467.tar.gz",
-      "size": 74082982,
-      "sha256": "59e6abaeb8be081ce0bee613991b3541307292b6ebad9db10944dbad89063062"
+    "YumeBox-windows-amd64-261229.9470.tar.gz": {
+      "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-amd64-261229.9470.tar.gz",
+      "size": 74082971,
+      "sha256": "79000b068b6adea4a59042720ee17601499e66f993de64b8247fbf85549a9152"
     },
-    "YumeBox-windows-arm64-261229.9467.tar.gz": {
-      "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-arm64-261229.9467.tar.gz",
-      "size": 69671270,
-      "sha256": "4bdb83d16da974e59104e51154b10c561f6b9323dbbf2b22559bb1f3eab74de3"
+    "YumeBox-windows-arm64-261229.9470.tar.gz": {
+      "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/YumeBox-windows-arm64-261229.9470.tar.gz",
+      "size": 69671272,
+      "sha256": "1e08022f8953e86accf9c9613d28792f7cada49bd5b3b511e7ac5e56d0c87487"
     },
     "desktop.json": {
       "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/desktop.json",
-      "size": 2043,
-      "sha256": "433316fadec8ef99724bbc3539057c65c448d1d3f1c00989fd58c704f4b805f8"
+      "size": 2060,
+      "sha256": "80bf10b07448d215a5845fe1c25d6fed31dd4bc1eb8c8c8f1a032dfaa74a63ef"
     },
     "latest.json": {
       "href": "https://github.com/YumeYucca/YumeBox/releases/download/nightly/latest.json",
